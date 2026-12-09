@@ -5,6 +5,7 @@ No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Lef
 
 🌐 **Website:** https://mhnajafi7.github.io/LyricPane/  
 📦 **Releases:** https://github.com/mhnajafi7/LyricPane/releases  
+📝 **Changelog:** https://github.com/mhnajafi7/LyricPane/blob/main/CHANGELOG.md  
 💬 **Feedback & Bug Reports:** https://github.com/mhnajafi7/LyricPane/issues
 
 ## Visual Modes (Free Edition v1.0)
@@ -49,7 +50,7 @@ chmod +x LyricPane_1.0.0_amd64.AppImage && ./LyricPane_1.0.0_amd64.AppImage
 ## Privacy — What Leaves Your Device
 - **Never sent:** No microphone or system audio, no music account credentials, no analytics, and no listening history.
 - **Minimal access:** On desktop, LyricPane requires no microphone, screen recording, or accessibility permissions.
-- **Local-first lookup:** Matching local `.lrc` files are always used first with zero network traffic. Only when no local file exists are the track title and artist used to fetch synced lyrics.
+- **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed are the track title and artist used to fetch synced lyrics and cover artwork.
 - **Update checks:** Lightweight periodic check for the latest release number only—updates are always downloaded manually.
 
 ## Offline `.lrc` Lyrics, Sync Tip & Shortcuts
