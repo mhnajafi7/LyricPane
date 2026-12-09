@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LyricPane — Live Synced Lyrics & Ambient Visualizer</title>
+  <title>LyricPane — Free Synced Lyrics for Mac, Windows, Linux &amp; Android</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/AppIcon.png" />
   <!-- SEO & OpenGraph -->
-  <meta name="description" content="Lightweight, zero-permission live synced lyrics and ambient visualizer for macOS, Linux, Windows, and Android. 0% idle CPU, offline .lrc support, and RTL/LTR typography." />
+  <meta name="description" content="Free synced lyrics and ambient visualizer for macOS, Linux, Windows, and Android. No sign-in, no microphone or screen recording access, offline .lrc priority, and native Persian/Arabic RTL support." />
   <meta name="theme-color" content="#111112" />
   <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LyricPane" />
-  <meta property="og:title" content="LyricPane — Live Synced Lyrics & Ambient Visualizer" />
-  <meta property="og:description" content="Lightweight, zero-permission live synced lyrics and ambient visuals for macOS, Linux, Windows, and Android. 0% idle CPU and offline .lrc support." />
+  <meta property="og:title" content="LyricPane — Free Synced Lyrics for Mac, Windows, Linux &amp; Android" />
+  <meta property="og:description" content="No sign-in, no microphone or screen recording access, offline .lrc support, and native Persian &amp; Arabic RTL typography." />
   <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/" />
   <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/AppIcon.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="LyricPane — Live Synced Lyrics & Ambient Visualizer" />
-  <meta name="twitter:description" content="Lightweight, zero-permission live synced lyrics and ambient visuals for macOS, Linux, Windows, and Android." />
+  <meta name="twitter:title" content="LyricPane — Free Synced Lyrics for Mac, Windows, Linux &amp; Android" />
+  <meta name="twitter:description" content="Free synced lyrics with offline .lrc priority, native RTL/LTR support, and 0% idle CPU." />
   <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/AppIcon.png" />
   <!-- /SEO & OpenGraph -->
   <style>
@@ -34,6 +34,7 @@
       --green: #7FB38A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -42,16 +43,18 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 960px; margin: 0 auto; padding: 52px 24px 84px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 64px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 16px; letter-spacing: -0.01em; color: var(--bone); }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; font-size: 16px; letter-spacing: -0.01em; color: var(--bone); text-decoration: none; }
     .app-icon {
       width: 34px; height: 34px; border-radius: 8px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
       object-fit: cover;
     }
-    nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 22px; transition: color 0.15s ease; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.15s ease; }
     nav a:hover { color: var(--bone); }
-    .hero { text-align: center; padding: 16px 0 56px; }
+
+    .hero { text-align: center; padding: 12px 0 44px; }
     .hero-icon {
       width: 84px; height: 84px; border-radius: 20px;
       margin: 0 auto 24px; display: block;
@@ -64,8 +67,8 @@
       color: var(--bone-muted); margin-bottom: 22px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-    h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; color: var(--bone); margin-bottom: 18px; line-height: 1.12; }
-    .sub { max-width: 610px; margin: 0 auto 34px; color: var(--muted); font-size: 17px; }
+    h1 { font-size: clamp(32px, 4.8vw, 50px); font-weight: 700; letter-spacing: -0.03em; color: var(--bone); margin-bottom: 18px; line-height: 1.14; }
+    .sub { max-width: 630px; margin: 0 auto 32px; color: var(--muted); font-size: 17px; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn {
       padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
@@ -76,10 +79,21 @@
     .btn-primary { background: var(--bone); color: #18191A; }
     .btn-secondary { background: var(--card); color: var(--bone); border: 1px solid var(--border); }
 
+    /* Spec Strip */
+    .spec-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: 8px 0 20px; padding: 16px 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; text-align: center;
+    }
+    .spec-item strong { display: block; font-size: 13.5px; color: var(--bone); font-weight: 600; margin-bottom: 2px; }
+    .spec-item span { font-size: 12px; color: var(--muted); }
+
     .section-title {
       margin-top: 64px; margin-bottom: 18px;
       font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--bone-muted);
+      scroll-margin-top: 24px;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .card {
@@ -90,16 +104,32 @@
     .card h3 { font-size: 16px; color: var(--bone); margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); }
 
+    /* Install */
     .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .install-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
     }
+    .install-card.detected {
+      border-color: rgba(230, 226, 216, 0.38);
+      box-shadow: 0 0 0 1px rgba(230, 226, 216, 0.12), 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .os-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .os-head h3 { margin-bottom: 0; }
+    .os-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--green); background: rgba(127, 179, 138, 0.12);
+      border: 1px solid rgba(127, 179, 138, 0.32);
+      padding: 2px 8px; border-radius: 999px;
+    }
     .install-card h3 { font-size: 17px; color: var(--bone); margin-bottom: 4px; }
     .install-card .meta { font-size: 12px; color: var(--bone-muted); margin-bottom: 14px; }
-    .install-card ol { padding-left: 18px; font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .install-card ol { padding-left: 18px; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
     .install-card li { margin-bottom: 8px; }
     .install-card li strong { color: var(--text); font-weight: 500; }
+    .install-card a.inline-link { color: var(--bone); text-decoration: underline; text-underline-offset: 3px; }
+
     pre, code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
@@ -113,7 +143,30 @@
       padding: 10px 12px; border-radius: 8px; color: var(--bone);
       overflow-x: auto; margin: 8px 0 12px;
     }
+    .code-wrap { position: relative; margin: 8px 0 14px; }
+    .code-wrap pre { margin: 0; padding-right: 68px; }
+    .copy-btn {
+      position: absolute; top: 6px; right: 6px;
+      background: var(--card); color: var(--bone-muted);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 3px 9px; font-size: 11px; font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .copy-btn:hover { color: var(--bone); border-color: rgba(230, 226, 216, 0.35); }
+    .copy-btn.copied { color: var(--green); border-color: rgba(127, 179, 138, 0.45); background: rgba(127, 179, 138, 0.08); }
 
+    /* Privacy */
+    .privacy-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;
+    }
+    .privacy-col h4 { font-size: 14px; color: var(--bone); margin-bottom: 8px; }
+    .privacy-col p { font-size: 13.5px; color: var(--muted); }
+    .privacy-col strong { color: var(--text); font-weight: 500; }
+
+    /* Tech & LRC */
     .tech-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 24px;
@@ -128,62 +181,6 @@
       border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--bone);
     }
-
-    footer { margin-top: 72px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 28px; }
-
-    /* Free vs Pro */
-    .editions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .edition-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .edition-card.pro {
-      background: linear-gradient(160deg, #1E1F22 0%, #161719 100%);
-      border-color: rgba(230, 226, 216, 0.24);
-    }
-    .edition-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .edition-head h3 { font-size: 18px; color: var(--bone); }
-    .pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; padding: 3px 10px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--bone-muted); background: var(--card);
-    }
-    .pill-pro { border-color: rgba(230, 226, 216, 0.32); color: var(--bone); background: rgba(230, 226, 216, 0.08); }
-    .edition-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
-    .edition-list { list-style: none; font-size: 13.5px; color: var(--text); }
-    .edition-list li { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; gap: 10px; align-items: flex-start; }
-    .edition-list li::before { content: "✦"; color: var(--bone-muted); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
-    .edition-card.pro .edition-list li::before { color: var(--bone); }
-    .edition-list strong { color: var(--bone); font-weight: 600; }
-    /* /Free vs Pro */
-
-    /* UX Enhancements */
-    .code-wrap { position: relative; margin: 8px 0 12px; }
-    .code-wrap pre { margin: 0; padding-right: 68px; }
-    .copy-btn {
-      position: absolute; top: 6px; right: 6px;
-      background: var(--card); color: var(--bone-muted);
-      border: 1px solid var(--border); border-radius: 6px;
-      padding: 3px 9px; font-size: 11px; font-weight: 600;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .copy-btn:hover { color: var(--bone); border-color: rgba(230, 226, 216, 0.35); }
-    .copy-btn.copied { color: var(--green); border-color: rgba(127, 179, 138, 0.45); background: rgba(127, 179, 138, 0.08); }
-    .install-card.detected {
-      border-color: rgba(230, 226, 216, 0.38);
-      box-shadow: 0 0 0 1px rgba(230, 226, 216, 0.12), 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .os-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .os-head h3 { margin-bottom: 0; }
-    .os-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--green); background: rgba(127, 179, 138, 0.12);
-      border: 1px solid rgba(127, 179, 138, 0.32);
-      padding: 2px 8px; border-radius: 999px;
-    }
-    /* /UX Enhancements */
 
     /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
@@ -201,18 +198,43 @@
     .faq-item summary::-webkit-details-marker { display: none; }
     .faq-item summary::after {
       content: "+"; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px; color: var(--bone-muted); transition: transform 0.15s ease;
-      flex-shrink: 0;
+      font-size: 16px; color: var(--bone-muted); flex-shrink: 0;
     }
     .faq-item[open] summary::after { content: "−"; color: var(--bone); }
     .faq-body {
-      padding: 0 20px 18px; font-size: 13.5px; color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.04); padding-top: 14px;
+      padding: 14px 20px 18px; font-size: 13.5px; color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
     }
     .faq-body strong { color: var(--text); font-weight: 500; }
-    /* /FAQ */
+    .faq-body ul { padding-left: 18px; margin-top: 6px; }
+    .faq-body li { margin-bottom: 4px; }
 
-    /* Mobile & Footer */
+    /* Free vs Pro */
+    .editions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .edition-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .edition-card.pro {
+      background: linear-gradient(160deg, #1E1F22 0%, #161719 100%);
+      border-color: rgba(230, 226, 216, 0.24);
+    }
+    .edition-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+    .edition-head h3 { font-size: 18px; color: var(--bone); }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--bone-muted); background: var(--card);
+    }
+    .pill-pro { border-color: rgba(230, 226, 216, 0.32); color: var(--bone); background: rgba(230, 226, 216, 0.08); }
+    .edition-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .edition-list { list-style: none; font-size: 13.5px; color: var(--text); }
+    .edition-list li { padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; gap: 10px; align-items: flex-start; }
+    .edition-list li::before { content: "✦"; color: var(--bone-muted); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
+    .edition-card.pro .edition-list li::before { color: var(--bone); }
+    .edition-list strong { color: var(--bone); font-weight: 600; }
+
+    /* Footer & Mobile */
     footer {
       margin-top: 72px; text-align: center; font-size: 13px; color: var(--muted);
       border-top: 1px solid var(--border); padding-top: 28px;
@@ -230,35 +252,21 @@
     @media (max-width: 640px) {
       .wrap { padding: 32px 16px 64px; }
       header { flex-direction: column; gap: 14px; margin-bottom: 40px; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-      nav a { margin-left: 0; font-size: 13.5px; }
-      .hero { padding: 8px 0 40px; }
+      nav { justify-content: center; gap: 14px; }
+      nav a { font-size: 13.5px; }
+      .hero { padding: 8px 0 34px; }
       .hero-icon { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 18px; }
       .sub { font-size: 15.5px; }
       .cta-row { flex-direction: column; align-items: stretch; }
       .cta-row .btn { text-align: center; }
-      .grid, .install-grid, .editions-grid, .tech-box { grid-template-columns: 1fr; }
-      .card, .install-card, .edition-card, .tech-box { padding: 18px; }
+      .spec-strip { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; padding: 14px 12px; }
+      .grid, .install-grid, .editions-grid, .tech-box, .privacy-box { grid-template-columns: 1fr; }
+      .card, .install-card, .edition-card, .tech-box, .privacy-box { padding: 18px; }
       .code-wrap pre { font-size: 11.5px; }
       .faq-item summary { padding: 14px 16px; font-size: 14px; }
       .faq-body { padding: 12px 16px 16px; }
       .footer-privacy { border-radius: 12px; padding: 8px 12px; }
     }
-    /* /Mobile & Footer */
-
-    /* Spec Strip */
-    .spec-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-      margin: 8px 0 44px; padding: 16px 20px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; text-align: center;
-    }
-    .spec-item strong { display: block; font-size: 13.5px; color: var(--bone); font-weight: 600; margin-bottom: 2px; }
-    .spec-item span { font-size: 12px; color: var(--muted); }
-    @media (max-width: 640px) {
-      .spec-strip { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; padding: 14px 12px; }
-    }
-    /* /Spec Strip */
   </style>
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -272,7 +280,7 @@
     "url": "https://mhnajafi7.github.io/LyricPane/",
     "downloadUrl": "https://github.com/mhnajafi7/LyricPane/releases/latest",
     "image": "https://mhnajafi7.github.io/LyricPane/assets/AppIcon.png",
-    "description": "Lightweight, privacy-first live synced lyrics and ambient visualizer for macOS, Linux, Windows, and Android with 0% idle CPU and offline .lrc support.",
+    "description": "Free synced lyrics and ambient visualizer for macOS, Linux, Windows, and Android with offline .lrc priority, native Persian/Arabic RTL support, and no microphone or screen recording access.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -285,15 +293,17 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">
+      <a class="brand" href="#">
         <img class="app-icon" src="assets/AppIcon.png" alt="LyricPane Icon" />
         <span>LyricPane</span>
-      </div>
+      </a>
       <nav>
-        <a href="#pro">Pro</a>
+        <a href="#modes">Modes</a>
         <a href="#install">Install</a>
-        <a href="#specs">Specs &amp; LRC</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#specs">LRC &amp; Controls</a>
         <a href="#faq">FAQ</a>
+        <a href="#pro">Pro</a>
         <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
       </nav>
     </header>
@@ -301,9 +311,9 @@
     <section class="hero">
       <img class="hero-icon" src="assets/AppIcon.png" alt="LyricPane App Icon" />
       <div class="badge"><span class="dot"></span> v1.0.0 · macOS · Linux · Windows · Android</div>
-      <h1>Live synced lyrics,<br/>crafted in Graphite &amp; Bone.</h1>
+      <h1>Free synced lyrics for Mac,<br/>Windows, Linux &amp; Android.</h1>
       <p class="sub">
-        A lightweight, zero-permission desktop companion that turns whatever you are playing into real-time kinetic typography and ambient visuals.
+        No sign-in. Bring your own <code>.lrc</code> files or sync online, with native Persian, Arabic, and mixed RTL/LTR typography—no microphone, screen recording, or browser extension required.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download v1.0.0</a>
@@ -314,95 +324,59 @@
     <!-- Spec Strip -->
     <section class="spec-strip" aria-label="Key Highlights">
       <div class="spec-item">
+        <strong>Free · No Sign-In</strong>
+        <span>No account or music login</span>
+      </div>
+      <div class="spec-item">
         <strong>4 Platforms</strong>
         <span>macOS · Linux · Windows · Android</span>
       </div>
       <div class="spec-item">
-        <strong>0% Idle CPU</strong>
-        <span>Sleeps completely when hidden</span>
+        <strong>Persian &amp; Arabic RTL</strong>
+        <span>Native bidirectional rendering</span>
       </div>
       <div class="spec-item">
-        <strong>No Account Login</strong>
-        <span>Works with your existing players</span>
-      </div>
-      <div class="spec-item">
-        <strong>Offline Ready</strong>
-        <span>Local .lrc priority &amp; RTL/LTR</span>
+        <strong>Offline .lrc Ready</strong>
+        <span>Local priority · 0% idle CPU</span>
       </div>
     </section>
-    <!-- /Spec Strip -->
 
-    <div class="section-title">Visual Modes · Free Edition v1.0</div>
+    <!-- Visual Modes -->
+    <div class="section-title" id="modes">Visual Modes · Free Edition v1.0</div>
     <section class="grid">
       <div class="card">
         <div class="idx">01 / 05 · NORMAL</div>
         <h3>3-Row Karaoke Glide</h3>
-        <p>Full-bleed album artwork, glass progress bar, and 60fps spring-animated lyrics.</p>
+        <p>Full-bleed album artwork, glass playback scrubber, and 60fps spring-animated lines tuned for both LTR and RTL scripts.</p>
       </div>
       <div class="card">
         <div class="idx">02 / 05 · STARS</div>
         <h3>Word-by-Word Constellation</h3>
-        <p>Glowing Bézier arcs connecting each sung word across a deep blurred canvas.</p>
+        <p>Deterministic starfield paths with glowing Bézier arcs linking each sung word and subtle contextual emojis over blurred artwork.</p>
       </div>
       <div class="card">
         <div class="idx">03 / 05 · BIG WORDS</div>
         <h3>Kinetic Stage Type</h3>
-        <p>Bold, high-contrast line emphasis designed for across-the-room readability.</p>
+        <p>High-contrast, room-scale word emphasis with crisp RTL/LTR line shaping built for secondary screens and desk setups.</p>
       </div>
       <div class="card">
         <div class="idx">04 / 05 · TERMINAL</div>
         <h3>CRT Console Output</h3>
-        <p>Monospace typewriter stream with subtle scanlines and live timestamps.</p>
+        <p>Monospace live typewriter stream with subtle scanlines, timestamps, and clean bidirectional handling for non-Latin tracks.</p>
       </div>
       <div class="card">
         <div class="idx">05 / 05 · EDITORIAL</div>
         <h3>Duotone Poster</h3>
-        <p>Monochrome cover art with slow camera motion and magazine-grade serif lines.</p>
+        <p>Monochrome cover plate with gentle spring camera drift, magazine masthead framing, and refined serif typography.</p>
       </div>
       <div class="card">
         <div class="idx">CORE ENGINE</div>
-        <h3>Zero Permissions &amp; 0% Idle CPU</h3>
-        <p>Reads media metadata natively, supports offline .lrc files and RTL/LTR scripts, and sleeps completely when hidden.</p>
+        <h3>Lightweight &amp; Offline-First</h3>
+        <p>Prioritizes your local <code>.lrc</code> files, needs no microphone or screen recording access, and drops to 0% CPU when hidden or paused.</p>
       </div>
     </section>
 
-    <!-- Free vs Pro -->
-    <div class="section-title" id="pro">Editions · Free &amp; Pro</div>
-    <section class="editions-grid">
-      <div class="edition-card">
-        <div>
-          <div class="edition-head">
-            <h3>LyricPane Free</h3>
-            <span class="pill">AVAILABLE · v1.0</span>
-          </div>
-          <p class="edition-desc">Everything you need for distraction-free synced lyrics across your devices—zero permissions and 0% idle CPU.</p>
-          <ul class="edition-list">
-            <li><span><strong>Universal Playback:</strong> Works natively with Apple Music, Spotify, browsers, and local players.</span></li>
-            <li><span><strong>Multi-Source Lyrics:</strong> Offline <code>.lrc</code> priority plus word-synced &amp; RTL/LTR support.</span></li>
-            <li><span><strong>Studio &amp; Fullscreen Stage:</strong> Clean 60fps canvas with automatic audio latency detection.</span></li>
-            <li><span><strong>Cross-Platform:</strong> Native builds for macOS, Linux, Windows, and Android.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="edition-card pro">
-        <div>
-          <div class="edition-head">
-            <h3>LyricPane Pro</h3>
-            <span class="pill pill-pro">COMING SOON</span>
-          </div>
-          <p class="edition-desc">Built for studio setups and power users who want full visual control, overlays, and multi-monitor routing.</p>
-          <ul class="edition-list">
-            <li><span><strong>Deep Customization:</strong> Pick custom RTL/LTR fonts, color accents, backdrop blur, scale, and motion tuning.</span></li>
-            <li><span><strong>Quick Overlay:</strong> Float transparent, click-through lyrics directly over your active apps and tabs via global hotkey.</span></li>
-            <li><span><strong>Target Display Selection:</strong> Route the fullscreen stage independently to any external or secondary monitor.</span></li>
-            <li><span><strong>Power-User Controls:</strong> Custom global shortcuts, fine-grained timing presets, and extended studio tools.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <!-- /Free vs Pro -->
-
+    <!-- Install -->
     <div class="section-title" id="install">Platform Installation &amp; First-Run Notes</div>
     <section class="install-grid">
       <div class="install-card">
@@ -411,9 +385,10 @@
           <div class="meta">Apple Silicon (arm64) · macOS 13+ · ~2.6 MB DMG</div>
           <ol>
             <li>Download <code>LyricPane-1.0.0-arm64.dmg</code> and drag <strong>LyricPane.app</strong> into <strong>Applications</strong>.</li>
-            <li>Because the free build is ad-hoc signed (not notarized), run this once in Terminal before opening:</li>
+            <li>Open <strong>LyricPane</strong>, dismiss the first-run prompt, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</li>
+            <li>If that prompt does not appear, clear the quarantine flag once in Terminal:</li>
           </ol>
-          <pre>xattr -cr /Applications/LyricPane.app</pre>
+          <pre>xattr -dr com.apple.quarantine /Applications/LyricPane.app</pre>
         </div>
         <a class="btn btn-secondary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for macOS →</a>
       </div>
@@ -421,13 +396,17 @@
       <div class="install-card">
         <div>
           <h3>Linux</h3>
-          <div class="meta">Ubuntu 22.04+ / Debian 12+ (.deb) &amp; Universal .AppImage</div>
+          <div class="meta">x86_64 (amd64) · Ubuntu 22.04+ / Debian 12+ (.deb) &amp; .AppImage</div>
           <ol>
-            <li><strong>Ubuntu / Debian / Mint:</strong> Install via <code>apt</code> so WebKitGTK and color emoji fonts resolve automatically:</li>
+            <li><strong>Ubuntu / Debian / Mint:</strong> Install via <code>apt</code> so dependencies and color emoji fonts resolve automatically:</li>
           </ol>
           <pre>sudo apt install ./lyricpane_1.0.0_amd64.deb</pre>
           <ol start="2">
-            <li><strong>NVIDIA + Wayland:</strong> If the window renders blank, launch with: <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</code></li>
+            <li><strong>Universal AppImage:</strong></li>
+          </ol>
+          <pre>chmod +x LyricPane_1.0.0_amd64.AppImage &amp;&amp; ./LyricPane_1.0.0_amd64.AppImage</pre>
+          <ol start="3">
+            <li><strong>NVIDIA + Wayland:</strong> If the window renders blank, launch with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</code>.</li>
           </ol>
         </div>
         <a class="btn btn-secondary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Linux →</a>
@@ -439,8 +418,8 @@
           <div class="meta">Windows 10 / 11 (x64) · Per-User NSIS Installer</div>
           <ol>
             <li>Run <code>LyricPane-1.0.0-x64-setup.exe</code> (installs under <code>%LOCALAPPDATA%</code> without admin rights).</li>
-            <li><strong>SmartScreen prompt:</strong> Click <strong>More info</strong> → <strong>Run anyway</strong> on the unsigned binary notice.</li>
-            <li>Closing the window minimizes LyricPane to the system tray at 0% CPU.</li>
+            <li><strong>SmartScreen prompt:</strong> Click <strong>More info → Run anyway</strong> on the unsigned binary notice.</li>
+            <li>Closing the window minimizes LyricPane to the system tray at 0% CPU. You can verify downloads against <code>SHA256SUMS.txt</code> on <a class="inline-link" href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>.</li>
           </ol>
         </div>
         <a class="btn btn-secondary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Windows →</a>
@@ -451,15 +430,33 @@
           <h3>Android</h3>
           <div class="meta">Android 8.0+ (arm64-v8a) · Direct APK</div>
           <ol>
-            <li>Download and install <code>LyricPane-free-android.apk</code> (enable <strong>Install unknown apps</strong> if prompted).</li>
-            <li>On first launch, grant <strong>Notification Access</strong> so LyricPane can read now-playing media metadata locally.</li>
-            <li>Requests only <code>INTERNET</code> permission—zero mic, storage, or tracking access.</li>
+            <li>Download and install <code>LyricPane-free-android.apk</code> (allow installing unknown apps if prompted).</li>
+            <li>Complete the quick one-time setup prompt on first launch so LyricPane can detect active playback.</li>
+            <li>No account login, microphone access, or background tracking.</li>
           </ol>
         </div>
         <a class="btn btn-secondary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Android →</a>
       </div>
     </section>
 
+    <!-- Privacy -->
+    <div class="section-title" id="privacy">Privacy · What Leaves Your Device</div>
+    <section class="privacy-box">
+      <div class="privacy-col">
+        <h4>What Is Never Sent</h4>
+        <p><strong>No audio, no account details, and no analytics.</strong> LyricPane never records your microphone or system audio, never asks you to sign into music services, and never tracks your listening history.</p>
+      </div>
+      <div class="privacy-col">
+        <h4>Local-First Lyrics Lookup</h4>
+        <p>Matching local <code>.lrc</code> files are always checked first with zero network traffic. Only when no local file exists are the <strong>track title and artist</strong> used to fetch synced lyrics.</p>
+      </div>
+      <div class="privacy-col">
+        <h4>Minimal Access &amp; Updates</h4>
+        <p>On desktop, LyricPane requests <strong>no microphone, screen recording, or accessibility access</strong>. Periodic version checks only read the public release number—no personal or device data is sent.</p>
+      </div>
+    </section>
+
+    <!-- Offline LRC & Controls -->
     <div class="section-title" id="specs">Offline .LRC Paths &amp; Controls</div>
     <section class="tech-box">
       <div>
@@ -477,7 +474,7 @@
             <span>Windows</span>
             <code>%APPDATA%\LyricPane\lyrics\</code>
           </li>
-          <li>Drop any <code>Artist - Title.lrc</code> file into this folder for instant offline priority over network providers.</li>
+          <li>Drop any <code>Artist - Title.lrc</code> file into this folder for instant offline priority without touching the network.</li>
         </ul>
       </div>
 
@@ -493,8 +490,8 @@
             <span class="kbd">Esc</span> (HUD controls auto-hide after 3.5s of cursor inactivity)
           </li>
           <li>
-            <span>Multi-Source Lookup</span>
-            Local <code>.lrc</code> files plus parallel lookup across multiple synced lyrics sources with mixed RTL/LTR support.
+            <span>Multi-Source Sync</span>
+            Local <code>.lrc</code> files first, with automatic fallback to synced online lookup and full RTL/LTR support.
           </li>
           <li>
             <span>Bluetooth &amp; DAC Compensation</span>
@@ -515,30 +512,37 @@
       </details>
 
       <details class="faq-item">
-        <summary>Why does LyricPane require zero desktop permissions?</summary>
+        <summary>Does LyricPane use my microphone or require desktop permissions?</summary>
         <div class="faq-body">
-          LyricPane is built with privacy first—it never requests Screen Recording, Microphone, or Accessibility access, and does not track or collect your listening history.
+          No. LyricPane never uses your microphone, never captures your screen, and never requests Accessibility access. It works without listening to your audio and without signing into any music account.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Which music players and browsers work with it?</summary>
         <div class="faq-body">
-          Any player that publishes standard media session metadata works out of the box—including <strong>Spotify</strong>, <strong>Apple Music</strong>, <strong>YouTube / YouTube Music</strong> (Chrome, Safari, Firefox, Brave), <strong>VLC</strong>, and local desktop/mobile players.
+          Any player that publishes standard playback metadata works out of the box—including <strong>Spotify</strong>, <strong>Apple Music</strong>, <strong>YouTube / YouTube Music</strong> (Chrome, Safari, Firefox, Brave), <strong>VLC</strong>, and local players—with no browser extension required.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>How does it handle Persian, Arabic, and mixed RTL/LTR lyrics?</summary>
         <div class="faq-body">
-          The lyrics engine detects RTL scripts automatically, fixes mixed-language line order, and combines offline <code>.lrc</code> files with parallel online lookup so non-Latin tracks sync accurately.
+          The lyrics engine detects RTL scripts automatically, fixes mixed-language line order, and combines offline <code>.lrc</code> files with parallel online lookup so Persian, Arabic, and bilingual tracks display and sync accurately.
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Why do macOS Gatekeeper or Windows SmartScreen show a warning?</summary>
         <div class="faq-body">
-          Free Edition v1.0 installers are ad-hoc / unsigned rather than wrapped in paid Apple notarization or Windows EV certificates. On macOS, run <code>xattr -cr /Applications/LyricPane.app</code> once before opening; on Windows, click <strong>More info → Run anyway</strong>.
+          Free Edition v1.0 installers are ad-hoc / unsigned rather than wrapped in paid Apple notarization or Windows EV certificates. On macOS, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or run <code>xattr -dr com.apple.quarantine /Applications/LyricPane.app</code>); on Windows, click <strong>More info → Run anyway</strong>. SHA-256 checksums are published alongside releases.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do updates work?</summary>
+        <div class="faq-body">
+          LyricPane periodically checks for a newer version number and displays a quiet notice when an update is available. Downloads are always manual from GitHub Releases—nothing downloads or installs silently in the background.
         </div>
       </details>
 
@@ -548,11 +552,65 @@
           <strong>macOS</strong> supports native Lock Screen integration directly. On <strong>Linux</strong> and <strong>Windows</strong>, the OS isolates the lock screen for security—use Fullscreen Stage (<span class="kbd">Ctrl</span> + <span class="kbd">L</span> or <span class="kbd">F11</span>) for a clean, distraction-free full-screen display with auto-hiding controls.
         </div>
       </details>
+
+      <details class="faq-item">
+        <summary>How do I uninstall LyricPane?</summary>
+        <div class="faq-body">
+          <ul>
+            <li><strong>macOS:</strong> Quit LyricPane and move <code>LyricPane.app</code> from Applications to the Trash.</li>
+            <li><strong>Linux:</strong> Run <code>sudo apt remove lyricpane</code> (or simply delete the <code>.AppImage</code> file).</li>
+            <li><strong>Windows:</strong> Uninstall via <strong>Settings → Apps → Installed apps → LyricPane</strong>.</li>
+            <li><strong>Android:</strong> Uninstall normally from your launcher or App Info.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is LyricPane open source?</summary>
+        <div class="faq-body">
+          LyricPane Free is free to download and use with no account or ads, while the core application source code is kept private. Public releases, checksums, documentation, and issue tracking live on GitHub.
+        </div>
+      </details>
     </section>
-    <!-- /FAQ -->
+
+    <!-- Free vs Pro -->
+    <div class="section-title" id="pro">Editions · Free &amp; Pro</div>
+    <section class="editions-grid">
+      <div class="edition-card">
+        <div>
+          <div class="edition-head">
+            <h3>LyricPane Free</h3>
+            <span class="pill">AVAILABLE · v1.0</span>
+          </div>
+          <p class="edition-desc">Everything you need for distraction-free synced lyrics across your devices—no sign-in and 0% idle CPU.</p>
+          <ul class="edition-list">
+            <li><span><strong>Universal Playback:</strong> Works with Apple Music, Spotify, browsers, and local players—no extension needed.</span></li>
+            <li><span><strong>Offline &amp; Bilingual Ready:</strong> Local <code>.lrc</code> priority plus native Persian, Arabic, and RTL/LTR typography.</span></li>
+            <li><span><strong>Studio &amp; Fullscreen Stage:</strong> Clean 60fps canvas with automatic audio latency detection.</span></li>
+            <li><span><strong>Cross-Platform:</strong> Native builds for macOS, Linux, Windows, and Android.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edition-card pro">
+        <div>
+          <div class="edition-head">
+            <h3>LyricPane Pro</h3>
+            <span class="pill pill-pro">COMING SOON</span>
+          </div>
+          <p class="edition-desc">Built for studio setups and power users who want full visual control, floating overlays, and multi-monitor routing.</p>
+          <ul class="edition-list">
+            <li><span><strong>Deep Customization:</strong> Pick custom RTL/LTR fonts, color accents, backdrop blur, scale, and motion tuning.</span></li>
+            <li><span><strong>Quick Overlay:</strong> Float transparent, click-through lyrics directly over your active apps and tabs via global hotkey.</span></li>
+            <li><span><strong>Target Display Selection:</strong> Route the fullscreen stage independently to any external or secondary monitor.</span></li>
+            <li><span><strong>Power-User Controls:</strong> Custom global shortcuts, fine-grained timing presets, and extended studio tools.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <footer>
-      <div class="footer-privacy">Zero tracking · Zero desktop permissions · No music account login required.</div>
+      <div class="footer-privacy">No microphone, screen recording, or accessibility access · No tracking · No account login.</div>
       <div class="footer-links">
         <a href="https://github.com/mhnajafi7/LyricPane">GitHub</a>
         <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
@@ -561,6 +619,7 @@
       <div>LyricPane · Built by <a href="https://github.com/mhnajafi7" style="color: var(--bone-muted); text-decoration: none;">mhnajafi7</a></div>
     </footer>
   </div>
+
   <!-- UX Enhancements -->
   <script>
     (function () {
