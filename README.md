@@ -1,7 +1,7 @@
 # LyricPane
 
 Free synced lyrics and ambient visual player for **macOS**, **Linux**, **Windows**, and **Android**.  
-No sign-in. Bring your own `.lrc` files or sync online, with native Persian, Arabic, and mixed RTL/LTR support.
+No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Left (RTL) and mixed bidirectional support.
 
 🌐 **Website:** https://mhnajafi7.github.io/LyricPane/  
 📦 **Releases:** https://github.com/mhnajafi7/LyricPane/releases  
