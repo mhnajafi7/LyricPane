@@ -3,8 +3,10 @@
 > [!IMPORTANT]
 > **★ 100-Star Community Goal (Free v1.1.0):** Once **LyricPane** reaches **100 stars** on GitHub, **Floating Overlay** unlocks for everyone in the **Free edition** — [Star mhnajafi7/LyricPane](https://github.com/mhnajafi7/LyricPane).
 
-Free synced lyrics and ambient visual player for **macOS**, **Linux**, **Windows**, and **Android**.  
-No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Left (RTL) and mixed bidirectional support.
+**Synced lyrics for whatever you're playing.**  
+Five full-screen styles for Spotify, Apple Music and YouTube. Free, no login. For macOS (Apple Silicon), Windows, Linux and Android, with local `.lrc` files and right-to-left lyrics.
+
+**LyricPane is closed source.** This repository holds the website, documentation and issue tracker, with downloads under Releases. It does not contain the app's source code.
 
 🌐 **Website:** https://mhnajafi7.github.io/LyricPane/  
 📦 **Releases:** https://github.com/mhnajafi7/LyricPane/releases  
@@ -17,7 +19,7 @@ No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Lef
   <img src="docs/assets/media/studio.jpg" alt="LyricPane Studio window on macOS" width="880" />
 </p>
 
-### Visual Modes
+## Visual Modes (Free Edition v1.0)
 
 | Normal | Stars | Big Words |
 | :---: | :---: | :---: |
@@ -28,7 +30,6 @@ No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Lef
 | ![Terminal mode](docs/assets/media/mode-terminal.jpg) | ![Editorial mode](docs/assets/media/mode-editorial.jpg) |
 <!-- PREVIEW_GALLERY_END -->
 
-## Visual Modes (Free Edition v1.0)
 - **Normal** — Full-bleed artwork, glass scrubber, and 3-row spring-animated lyrics tuned for LTR and RTL scripts.
 - **Stars** — Deterministic starfield paths with glowing Bézier arcs linking each sung word and subtle contextual emojis.
 - **Big Words** — High-contrast, room-scale word emphasis with clean RTL/LTR line shaping.
