@@ -1,5 +1,8 @@
 # LyricPane
 
+> [!IMPORTANT]
+> **★ 100-Star Community Goal (Free v1.1.0):** Once **LyricPane** reaches **100 stars** on GitHub, **Floating Overlay** unlocks for everyone in the **Free edition** — [Star mhnajafi7/LyricPane](https://github.com/mhnajafi7/LyricPane).
+
 Free synced lyrics and ambient visual player for **macOS**, **Linux**, **Windows**, and **Android**.  
 No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Left (RTL) and mixed bidirectional support.
 
