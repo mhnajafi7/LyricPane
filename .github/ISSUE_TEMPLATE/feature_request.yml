@@ -1,0 +1,21 @@
+name: Feature Request
+description: Suggest an improvement, visual refinement, or platform request.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Feature or Improvement
+      placeholder: What would you like to see in LyricPane and why?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Relevant Platforms
+      options:
+        - label: macOS
+        - label: Linux
+        - label: Windows
+        - label: Android

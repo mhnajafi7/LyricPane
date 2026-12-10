@@ -340,8 +340,8 @@
         No sign-in. Bring your own <code>.lrc</code> files or sync online, with native Right-to-Left (RTL) and mixed bidirectional typography—no microphone, screen recording, or browser extension required.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download v1.0.0</a>
-        <a class="btn btn-secondary" href="#install">Installation Guide</a>
+        <a class="btn btn-primary" href="#install">Download v1.0.0</a>
+        <a class="btn btn-secondary" href="https://github.com/mhnajafi7/LyricPane/releases">All Releases</a>
       </div>
     </section>
 
@@ -366,7 +366,7 @@
     </section>
 
     <!-- Visual Modes -->
-    <div class="section-title" id="modes">Visual Modes · Free Edition v1.0</div>
+    <h2 class="section-title" id="modes">Visual Modes · Free Edition v1.0</h2>
     <section class="grid">
       <div class="card">
         <div class="idx">01 / 05 · NORMAL</div>
@@ -401,7 +401,7 @@
     </section>
 
     <!-- Install -->
-    <div class="section-title" id="install">Platform Installation &amp; First-Run Notes</div>
+    <h2 class="section-title" id="install">Platform Installation &amp; First-Run Notes</h2>
     <section class="install-shell" aria-label="Platform Installation">
       <div class="os-tabs" role="tablist" aria-label="Select operating system">
         <button type="button" class="os-tab active" role="tab" aria-selected="true" data-os="macOS" aria-controls="panel-macOS"><span class="os-dot" aria-hidden="true"></span>macOS</button>
@@ -486,7 +486,7 @@
       </div>
     </section>
     <!-- Privacy -->
-    <div class="section-title" id="privacy">Privacy · What Leaves Your Device</div>
+    <h2 class="section-title" id="privacy">Privacy · What Leaves Your Device</h2>
     <section class="privacy-box">
       <div class="privacy-col">
         <h4>What Is Never Sent</h4>
@@ -503,7 +503,7 @@
     </section>
 
     <!-- Offline LRC & Controls -->
-    <div class="section-title" id="specs">Offline .LRC Paths &amp; Controls</div>
+    <h2 class="section-title" id="specs">Offline .LRC Paths &amp; Controls</h2>
     <section class="tech-box">
       <div>
         <h4>Local Offline Lyrics Folder (.lrc)</h4>
@@ -548,7 +548,7 @@
     </section>
 
     <!-- FAQ -->
-    <div class="section-title" id="faq">Frequently Asked Questions</div>
+    <h2 class="section-title" id="faq">Frequently Asked Questions</h2>
     <section class="faq-list">
       <details class="faq-item">
         <summary>What if a song is playing and the lyrics are out of sync?</summary>
@@ -620,7 +620,7 @@
     </section>
 
     <!-- Free vs Pro -->
-    <div class="section-title" id="pro">Editions · Free &amp; Pro</div>
+    <h2 class="section-title" id="pro">Editions · Free &amp; Pro</h2>
     <section class="editions-grid">
       <div class="edition-card">
         <div>
@@ -709,20 +709,34 @@
       var tabs = Array.prototype.slice.call(document.querySelectorAll(".os-tab"));
       var panels = Array.prototype.slice.call(document.querySelectorAll(".install-panel"));
 
-      function activateOS(osName) {
+      function activateOS(osName, moveFocus) {
         tabs.forEach(function (t) {
           var isMatch = t.getAttribute("data-os") === osName;
           t.classList.toggle("active", isMatch);
           t.setAttribute("aria-selected", isMatch ? "true" : "false");
+          t.setAttribute("tabindex", isMatch ? "0" : "-1");
+          if (isMatch && moveFocus) t.focus();
         });
         panels.forEach(function (p) {
           p.classList.toggle("active", p.getAttribute("data-os") === osName);
         });
       }
 
-      tabs.forEach(function (tab) {
+      tabs.forEach(function (tab, idx) {
+        tab.setAttribute("tabindex", tab.classList.contains("active") ? "0" : "-1");
         tab.addEventListener("click", function () {
-          activateOS(tab.getAttribute("data-os"));
+          activateOS(tab.getAttribute("data-os"), false);
+        });
+        tab.addEventListener("keydown", function (e) {
+          var next = null;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            activateOS(tabs[next].getAttribute("data-os"), true);
+          }
         });
       });
 
