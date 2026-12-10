@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/AppIcon.png" />
   <meta name="description" content="Use your own local .lrc synced lyrics files offline on macOS, Linux, and Windows with LyricPane. Local priority, [offset:±ms] timing support, and native Right-to-Left (RTL) rendering." />
-  <meta name="theme-color" content="#111112" />
+  <meta name="theme-color" content="#FAF8F4" />
   <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/offline-lrc-lyrics.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LyricPane" />
@@ -23,8 +23,8 @@
   <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
   <style>
     :root {
-      --bg: #111112; --surface: #18191B; --card: #1D1E20; --border: #2A2B2E;
-      --bone: #E6E2D8; --bone-muted: #A6A29A; --text: #ECEAE4; --muted: #8E9096;
+      --bg: #FAF8F4; --surface: #FFFFFF; --card: #F3EFE8; --border: rgba(24, 24, 27, 0.10);
+      --bone: #18181B; --bone-muted: #FF5C4D; --text: #27272A; --muted: #5C5F6A; --green: #16A34A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -60,10 +60,10 @@
     td { color: var(--muted); }
     tr:last-child td { border-bottom: none; }
     pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
-    code { background: #131416; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: var(--bone); }
+    code { background: #EFECE5; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #18181B; }
     pre {
-      background: #131416; border: 1px solid var(--border);
-      padding: 12px 14px; border-radius: 10px; color: var(--bone);
+      background: #18191D; border: 1px solid rgba(24,24,27,0.12);
+      padding: 12px 14px; border-radius: 12px; color: #F4F1EA;
       overflow-x: auto; margin: 10px 0 16px;
     }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -71,7 +71,7 @@
       padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
       text-decoration: none; display: inline-block;
     }
-    .btn-primary { background: var(--bone); color: #18191A; }
+    .btn-primary { background: linear-gradient(135deg, #FF5C4D, #F59E0B); color: #FFFFFF; box-shadow: 0 8px 22px rgba(255, 92, 77, 0.25); }
     .btn-secondary { background: var(--card); color: var(--bone); border: 1px solid var(--border); }
     footer {
       margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
