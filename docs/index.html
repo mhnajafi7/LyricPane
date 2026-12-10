@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-accent="normal">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LyricPane — Synced Lyrics, Without the Noise</title>
+  <title>LyricPane — Free Synced Lyrics</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/AppIcon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,500..700;1,9..144,100,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <!-- SEO & OpenGraph -->
   <meta name="description" content="Free synced lyrics for macOS, Linux, Windows, and Android. No sign-in, offline .lrc priority, native Right-to-Left (RTL) support, and 0% idle CPU." />
-  <meta name="theme-color" content="#F4F1EA" id="metaThemeColor" />
+  <meta name="theme-color" content="#FCFCFB" id="metaThemeColor" />
   <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LyricPane" />
-  <meta property="og:title" content="LyricPane — Synced Lyrics, Without the Noise" />
-  <meta property="og:description" content="Free synced lyrics for macOS, Linux, Windows &amp; Android. No sign-in, offline .lrc first, native RTL, 0% idle CPU." />
+  <meta property="og:title" content="LyricPane — Free Synced Lyrics" />
+  <meta property="og:description" content="Synced lyrics for macOS, Linux, Windows &amp; Android. No sign-in, offline .lrc priority, native RTL, 0% idle CPU." />
   <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/" />
   <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LyricPane — Free synced lyrics for macOS, Linux, Windows &amp; Android" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LyricPane — Synced Lyrics, Without the Noise" />
+  <meta name="twitter:title" content="LyricPane — Free Synced Lyrics" />
   <meta name="twitter:description" content="Free synced lyrics with offline .lrc priority, native RTL support, and 0% idle CPU." />
   <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
   <!-- /SEO & OpenGraph -->
@@ -39,394 +39,314 @@
   </script>
   <style>
     :root {
-      --paper: #F4F1EA;
-      --paper-2: #EAE5D9;
-      --surface: #FAF8F3;
-      --ink: #161513;
-      --ink-2: #4B4842;
-      --ink-3: #7A756B;
-      --rule: rgba(22, 21, 19, 0.14);
-      --rule-strong: #161513;
-      --code-bg: #171716;
-      --code-fg: #F3EFE6;
-      --accent: #D94826;
-      --accent-tint: rgba(217, 72, 38, 0.11);
-      --serif: "Fraunces", Georgia, "Times New Roman", serif;
-      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --bg: #FCFCFB;
+      --surface: #F4F4F1;
+      --surface-hover: #ECECE8;
+      --ink: #141413;
+      --muted: #666662;
+      --subtle: #9A9A94;
+      --line: rgba(20, 20, 19, 0.08);
+      --line-strong: rgba(20, 20, 19, 0.16);
+      --accent: #E8593C;
+      --green: #1E9E52;
+      --code-bg: #161617;
+      --code-fg: #F1EFEA;
+      --stage-shadow: 0 24px 60px -24px rgba(20, 20, 19, 0.22), 0 2px 8px rgba(20, 20, 19, 0.06);
+      --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-
-    html[data-accent="normal"]    { --accent: #D94826; --accent-tint: rgba(217, 72, 38, 0.11); }
-    html[data-accent="stars"]     { --accent: #3649D6; --accent-tint: rgba(54, 73, 214, 0.11); }
-    html[data-accent="bigwords"]  { --accent: #C26800; --accent-tint: rgba(194, 104, 0, 0.12); }
-    html[data-accent="terminal"]  { --accent: #0F7652; --accent-tint: rgba(15, 118, 82, 0.11); }
-    html[data-accent="editorial"] { --accent: #B8295A; --accent-tint: rgba(184, 41, 90, 0.11); }
 
     html[data-theme="dark"] {
-      --paper: #121213;
-      --paper-2: #1A1B1D;
-      --surface: #17181A;
-      --ink: #EAE6DC;
-      --ink-2: #ABA69B;
-      --ink-3: #78746B;
-      --rule: rgba(234, 230, 220, 0.14);
-      --rule-strong: #EAE6DC;
-      --code-bg: #0C0C0D;
-      --code-fg: #EAE6DC;
+      --bg: #111112;
+      --surface: #1A1B1D;
+      --surface-hover: #232427;
+      --ink: #ECE9E2;
+      --muted: #93959B;
+      --subtle: #66686E;
+      --line: rgba(236, 233, 226, 0.09);
+      --line-strong: rgba(236, 233, 226, 0.18);
+      --accent: #F07156;
+      --green: #69C386;
+      --code-bg: #0B0C0D;
+      --code-fg: #ECE9E2;
+      --stage-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
-    html[data-theme="dark"][data-accent="normal"]    { --accent: #F06A4A; }
-    html[data-theme="dark"][data-accent="stars"]     { --accent: #8292FF; }
-    html[data-theme="dark"][data-accent="bigwords"]  { --accent: #F0A13A; }
-    html[data-theme="dark"][data-accent="terminal"]  { --accent: #3DD69C; }
-    html[data-theme="dark"][data-accent="editorial"] { --accent: #EC6B96; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       transition: background 0.25s ease, color 0.2s ease;
     }
     a { color: inherit; }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 72px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 24px 84px; }
 
-    /* Top Masthead */
+    /* Minimal Header */
     header {
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 20px 0 18px;
-      border-bottom: 1.5px solid var(--rule-strong);
-      margin-bottom: 42px;
+      margin-bottom: 68px;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none;
+      text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: -0.015em;
     }
     .brand img {
-      width: 28px; height: 28px; border-radius: 7px;
-      border: 1px solid var(--rule);
+      width: 26px; height: 26px; border-radius: 7px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-    .brand-name {
-      font-family: var(--serif); font-size: 20px; font-weight: 600;
-      letter-spacing: -0.02em; line-height: 1;
-    }
-    .ver-tag {
-      font-family: var(--mono); font-size: 11px; font-weight: 500;
-      color: var(--ink-3); border: 1px solid var(--rule);
-      padding: 2px 6px; border-radius: 4px;
-    }
-    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     nav a {
-      text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--ink-2);
+      text-decoration: none; font-size: 13.5px; color: var(--muted);
+      transition: color 0.15s ease;
     }
-    nav a:hover { color: var(--accent); }
+    nav a:hover { color: var(--ink); }
     .theme-btn {
-      appearance: none; background: transparent; color: var(--ink);
-      border: 1px solid var(--rule-strong); border-radius: 4px;
-      padding: 4px 10px; font-family: var(--mono); font-size: 11.5px; font-weight: 500;
-      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+      appearance: none; background: var(--surface); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 11px; font-family: var(--sans); font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: color 0.15s ease, background 0.15s ease;
     }
-    .theme-btn:hover { background: var(--ink); color: var(--paper); }
+    .theme-btn:hover { color: var(--ink); background: var(--surface-hover); }
 
-    /* Editorial Split Hero */
-    .hero {
-      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 36px;
-      align-items: end; margin-bottom: 34px;
+    /* Airy Minimal Hero */
+    .hero { text-align: center; max-width: 600px; margin: 0 auto 44px; }
+    .hero-icon-btn {
+      appearance: none; border: none; background: transparent; padding: 0;
+      margin: 0 auto 22px; display: block; cursor: pointer;
     }
+    .hero-icon {
+      width: 64px; height: 64px; border-radius: 16px; display: block;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.22);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hero-icon-btn:hover .hero-icon { transform: translateY(-3px) rotate(-4deg) scale(1.04); }
+    .hero-icon-btn.boing .hero-icon { animation: boing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes boing {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12) rotate(8deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
     h1 {
-      font-family: var(--serif);
-      font-size: clamp(40px, 6vw, 68px);
-      font-weight: 550; line-height: 1.02; letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-    h1 em {
-      font-style: italic; font-weight: 450; color: var(--accent);
-      transition: color 0.25s ease;
-    }
-    .hero-side { display: flex; flex-direction: column; gap: 18px; padding-bottom: 6px; }
-    .hero-copy { font-size: 15.5px; color: var(--ink-2); max-width: 36ch; }
-    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 6px;
-      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
-    }
-    .btn-ink {
-      background: var(--ink); color: var(--paper);
-      border: 1.5px solid var(--ink);
-      box-shadow: 3px 3px 0 var(--accent);
-    }
-    .btn-ink:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--accent); }
-    .btn-ink:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--accent); }
-    .btn-ghost {
-      background: transparent; color: var(--ink);
-      border: 1.5px solid var(--rule);
-    }
-    .btn-ghost:hover { border-color: var(--ink); }
-
-    /* Playful Vinyl Stamp */
-    .vinyl-stamp {
-      display: inline-flex; align-items: center; gap: 9px; align-self: flex-start;
-      background: transparent; border: none; padding: 0; cursor: pointer;
-      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
-      letter-spacing: 0.03em;
-    }
-    .vinyl-stamp:hover { color: var(--ink); }
-    .vinyl-disc {
-      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-      background:
-        radial-gradient(circle, var(--paper) 0 2.5px, var(--accent) 2.5px 6px, var(--ink) 6px 8px, #2D2C2A 8px 9px, var(--ink) 9px 11px);
-      animation: spin 4.5s linear infinite;
-      transition: transform 0.2s ease;
-    }
-    .vinyl-stamp.turbo .vinyl-disc { animation-duration: 0.55s; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Compact Fact Strip */
-    .fact-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
-      padding: 11px 0; margin-bottom: 24px;
-      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-      font-family: var(--mono); font-size: 12px; color: var(--ink-2);
-    }
-    .fact-bar span strong { color: var(--ink); font-weight: 600; }
-
-    /* Section Headings */
-    .sec-head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-      margin-top: 64px; margin-bottom: 18px; padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--rule-strong);
-      scroll-margin-top: 24px;
-    }
-    .sec-head h2 {
-      font-family: var(--serif); font-size: 26px; font-weight: 550;
-      letter-spacing: -0.02em; color: var(--ink);
-    }
-    .sec-num {
-      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
-      letter-spacing: 0.06em; text-transform: uppercase;
-    }
-
-    /* Centerpiece Interactive Stage (Tactile Hardware Frame) */
-    .stage-box {
-      border: 1.5px solid var(--rule-strong);
-      border-radius: 10px; overflow: hidden;
-      background: var(--surface);
-      box-shadow: 6px 6px 0 var(--rule-strong);
+      font-size: clamp(32px, 5vw, 48px); font-weight: 650;
+      letter-spacing: -0.035em; line-height: 1.1; color: var(--ink);
       margin-bottom: 14px;
     }
-    .stage-top {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; flex-wrap: wrap;
-      padding: 9px 12px;
-      background: var(--paper-2);
-      border-bottom: 1.5px solid var(--rule-strong);
+    .sub {
+      font-size: 16px; color: var(--muted); line-height: 1.55;
+      margin-bottom: 26px;
     }
-    .mode-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
-    .mode-btn {
-      appearance: none; border: 1px solid transparent; background: transparent;
-      color: var(--ink-2); font-family: var(--mono); font-size: 12px; font-weight: 500;
-      padding: 5px 10px; border-radius: 4px; cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
+    .cta-row { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 22px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
     }
-    .mode-btn:hover { color: var(--ink); background: var(--paper); }
-    .mode-btn.active {
-      background: var(--ink); color: var(--paper);
-      border-color: var(--ink);
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-soft { background: var(--surface); color: var(--ink); }
+    .btn-soft:hover { background: var(--surface-hover); }
+    .quiet-link {
+      font-size: 13.5px; color: var(--muted); text-decoration: none;
+      padding: 6px 4px; transition: color 0.15s ease;
     }
-    .stage-ctrls { display: flex; gap: 6px; }
-    .ctrl-btn {
-      appearance: none; background: var(--surface); color: var(--ink-2);
-      border: 1px solid var(--rule); border-radius: 4px;
-      padding: 4px 9px; font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+    .quiet-link:hover { color: var(--ink); }
+
+    /* Centerpiece Interactive Stage (Art Gallery Frame) */
+    .stage-wrap { margin-bottom: 28px; }
+    .stage-viewport {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 440px;
+      border-radius: 18px; overflow: hidden;
+      background: #141416;
+      box-shadow: var(--stage-shadow);
       cursor: pointer;
     }
-    .ctrl-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .ctrl-btn.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .stage-viewport canvas { display: block; width: 100%; height: 100%; }
 
-    .stage-view {
-      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 430px;
-      background: #141413; cursor: pointer;
+    .stage-controls-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      margin-top: 16px;
     }
-    .stage-view canvas { display: block; width: 100%; height: 100%; }
+    .mode-pills {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--surface); padding: 4px; border-radius: 999px;
+    }
+    .mode-pill {
+      appearance: none; border: none; background: transparent;
+      color: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 500;
+      padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mode-pill:hover { color: var(--ink); }
+    .mode-pill.active {
+      background: var(--bg); color: var(--ink); font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .mini-ctrls { display: inline-flex; align-items: center; gap: 6px; }
+    .mini-btn {
+      appearance: none; background: transparent; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 11px; font-family: var(--mono); font-size: 11.5px;
+      cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .mini-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+    .mini-btn.on { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+
     .stage-caption {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 11px 14px;
-      background: var(--surface); border-top: 1px solid var(--rule);
-      font-size: 13.5px; color: var(--ink-2);
+      margin-top: 10px; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .stage-caption strong {
-      font-family: var(--mono); font-size: 12px; color: var(--accent);
-      margin-right: 8px; text-transform: uppercase;
+    .stage-caption .hint { color: var(--subtle); font-size: 12px; }
+
+    /* Quiet Highlights Row */
+    .highlights {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      padding: 28px 0; margin: 36px 0 12px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     }
-    .stage-tap-note {
-      font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+    .hl strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .hl span { font-size: 12.5px; color: var(--muted); }
+
+    /* Section Headings */
+    h2.sec-title {
+      margin-top: 72px; margin-bottom: 20px;
+      font-size: 20px; font-weight: 650; letter-spacing: -0.025em;
+      color: var(--ink); scroll-margin-top: 28px;
     }
 
-    /* Install Tabs */
-    .os-bar {
-      display: flex; flex-wrap: wrap; gap: 0;
-      border-bottom: 1px solid var(--rule); margin-bottom: 22px;
+    /* Minimal Install Tabs */
+    .os-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--surface); padding: 4px; border-radius: 999px;
+      margin-bottom: 24px;
     }
     .os-tab {
-      appearance: none; background: transparent; border: none;
-      border-bottom: 2.5px solid transparent; margin-bottom: -1px;
-      padding: 10px 18px 11px; font-family: var(--mono); font-size: 13px; font-weight: 500;
-      color: var(--ink-3); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
+      appearance: none; border: none; background: transparent;
+      color: var(--muted); font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+      padding: 7px 15px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
     .os-tab:hover { color: var(--ink); }
-    .os-tab.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-    .os-tab .os-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: none;
+    .os-tab.active {
+      background: var(--bg); color: var(--ink); font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
-    .os-tab.detected .os-dot { display: inline-block; }
+    .os-tab .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: none;
+    }
+    .os-tab.detected .dot { display: inline-block; }
 
     .install-panel { display: none; }
     .install-panel.active { display: block; }
     .os-meta {
-      font-family: var(--mono); font-size: 12px; color: var(--ink-3);
-      margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 13px; color: var(--muted); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .os-you {
-      display: none; background: var(--accent-tint); color: var(--accent);
-      padding: 2px 7px; border-radius: 3px; font-weight: 600; font-size: 11px;
+    .os-badge {
+      display: none; font-size: 11px; font-weight: 600; color: var(--green);
+      background: color-mix(in srgb, var(--green) 12%, transparent);
+      padding: 2px 8px; border-radius: 999px;
     }
-    .install-panel.detected .os-you { display: inline-block; }
-    .steps { list-style: none; counter-reset: st; margin-bottom: 16px; }
-    .steps li {
-      counter-increment: st; position: relative; padding-left: 28px;
-      margin-bottom: 10px; color: var(--ink-2); font-size: 14.5px;
-    }
-    .steps li::before {
-      content: "0" counter(st); position: absolute; left: 0; top: 2px;
-      font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--accent);
-    }
+    .install-panel.detected .os-badge { display: inline-block; }
+    .steps { padding-left: 18px; color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+    .steps li { margin-bottom: 8px; }
     .steps li strong { color: var(--ink); font-weight: 600; }
-    .install-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .install-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
 
-    /* Code Blocks */
+    /* Code */
     pre, code { font-family: var(--mono); font-size: 12.5px; }
     code {
-      background: var(--paper-2); padding: 1.5px 5px; border-radius: 4px;
-      color: var(--ink); border: 1px solid var(--rule);
+      background: var(--surface); padding: 2px 6px; border-radius: 6px;
+      color: var(--ink); font-size: 12px;
     }
     pre {
       background: var(--code-bg); color: var(--code-fg);
-      padding: 11px 14px; border-radius: 6px; overflow-x: auto; margin: 8px 0 12px;
+      padding: 12px 15px; border-radius: 10px; overflow-x: auto; margin: 8px 0 12px;
     }
     .code-wrap { position: relative; margin: 8px 0 14px; }
     .code-wrap pre { margin: 0; padding-right: 72px; }
     .copy-btn {
-      position: absolute; top: 7px; right: 7px;
-      background: rgba(255, 255, 255, 0.12); color: #F3EFE6;
-      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 4px;
-      padding: 3px 9px; font-family: var(--mono); font-size: 11px; cursor: pointer;
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(255, 255, 255, 0.12); color: #F1EFEA;
+      border: none; border-radius: 6px;
+      padding: 4px 10px; font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+      cursor: pointer; transition: background 0.15s ease;
     }
     .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .copy-btn.copied { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .copy-btn.copied { background: var(--green); color: #FFFFFF; }
 
-    /* Two-Column Editorial Spec Sheet (Privacy + Offline .LRC & Keys) */
-    .spec-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
-    }
-    .spec-col h3 {
-      font-family: var(--mono); font-size: 12px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .kv-list { list-style: none; }
-    .kv-list li {
-      padding: 10px 0; border-bottom: 1px solid var(--rule);
-      font-size: 14px; color: var(--ink-2);
-    }
-    .kv-list li:first-child { padding-top: 0; }
-    .kv-list li:last-child { border-bottom: none; }
-    .kv-label {
-      display: block; font-size: 13px; font-weight: 650; color: var(--ink);
-      margin-bottom: 2px;
-    }
+    /* Open 2-Column Info (Privacy & Offline .LRC) */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .col h3 { font-size: 13px; font-weight: 600; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+    .info-list { list-style: none; }
+    .info-list li { padding: 9px 0; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list strong { display: block; color: var(--ink); font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
     .kbd {
-      display: inline-block; font-family: var(--mono); font-size: 11.5px;
-      padding: 1px 6px; border: 1px solid var(--rule-strong); border-radius: 4px;
-      background: var(--surface); color: var(--ink);
+      display: inline-block; font-family: var(--mono); font-size: 11px;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 5px; padding: 1px 6px; color: var(--ink);
     }
-    .inline-guides {
-      margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap;
-      font-family: var(--mono); font-size: 12px;
-    }
-    .inline-guides a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .text-links { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+    .text-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .text-links a:hover { text-decoration-color: var(--ink); }
 
-    /* Compact FAQ (Hairline List, Zero Boxiness) */
-    .faq-list details {
-      border-bottom: 1px solid var(--rule);
-    }
-    .faq-list summary {
-      list-style: none; cursor: pointer; padding: 14px 0;
-      font-size: 15px; font-weight: 600; color: var(--ink);
+    /* Minimal FAQ */
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 15px 0;
+      font-size: 14.5px; font-weight: 600; color: var(--ink);
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after {
-      content: "+"; font-family: var(--mono); font-size: 16px; color: var(--ink-3);
-    }
-    .faq-list details[open] summary::after { content: "−"; color: var(--accent); }
-    .faq-list .ans {
-      padding: 0 0 15px; font-size: 14px; color: var(--ink-2); max-width: 68ch;
-    }
-    .faq-list .ans strong { color: var(--ink); font-weight: 600; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 17px; font-weight: 400; color: var(--subtle); }
+    .faq details[open] summary::after { content: "−"; color: var(--ink); }
+    .faq .ans { padding: 0 0 16px; font-size: 14px; color: var(--muted); max-width: 66ch; }
+    .faq .ans strong { color: var(--ink); font-weight: 600; }
 
-    /* Side B · Pro Strip */
-    .pro-strip {
-      margin-top: 56px; padding: 24px 26px;
-      background: var(--paper-2);
-      border: 1.5px solid var(--rule-strong); border-radius: 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    /* Quiet Pro Row */
+    .pro-row {
+      margin-top: 64px; padding: 22px 24px;
+      background: var(--surface); border-radius: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
     }
-    .pro-kicker {
-      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
-      color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-    .pro-strip h2 {
-      font-family: var(--serif); font-size: 24px; font-weight: 550;
-      letter-spacing: -0.02em; margin-bottom: 4px;
-    }
-    .pro-strip p { font-size: 14px; color: var(--ink-2); max-width: 54ch; }
-    .pro-pill {
-      font-family: var(--mono); font-size: 12px; font-weight: 600;
-      padding: 6px 12px; border: 1.5px solid var(--rule-strong); border-radius: 4px;
-      background: var(--surface); color: var(--ink); white-space: nowrap;
+    .pro-row h2 { font-size: 16px; font-weight: 650; color: var(--ink); margin-bottom: 3px; }
+    .pro-row p { font-size: 13.5px; color: var(--muted); max-width: 52ch; }
+    .pro-tag {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: var(--bg); padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--line);
     }
 
-    /* Footer */
+    /* Whisper-Quiet Footer */
     footer {
-      margin-top: 64px; padding-top: 22px;
-      border-top: 1.5px solid var(--rule-strong);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 14px;
-      font-size: 13px; color: var(--ink-3);
+      margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 13px; color: var(--subtle);
     }
     .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .foot-links a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
-    .foot-links a:hover { color: var(--accent); }
+    .foot-links a { color: var(--muted); text-decoration: none; }
+    .foot-links a:hover { color: var(--ink); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .vinyl-disc { animation: none !important; }
-    }
-    @media (max-width: 740px) {
-      header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
-      .hero { grid-template-columns: 1fr; gap: 20px; }
-      .spec-grid { grid-template-columns: 1fr; gap: 28px; }
-      .stage-box { box-shadow: 4px 4px 0 var(--rule-strong); }
-      .os-tab { padding: 9px 12px; font-size: 12px; }
-      .pro-strip { padding: 20px; }
+    @media (max-width: 700px) {
+      .wrap { padding: 20px 18px 64px; }
+      header { margin-bottom: 44px; }
+      nav { gap: 12px; }
+      .highlights { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .cols { grid-template-columns: 1fr; gap: 32px; }
+      .stage-controls-row { justify-content: center; }
+      .stage-caption { justify-content: center; text-align: center; }
     }
   </style>
   <!-- JSON-LD -->
@@ -452,13 +372,12 @@
     <header>
       <a class="brand" href="#">
         <img src="assets/AppIcon.png" alt="LyricPane" />
-        <span class="brand-name">LyricPane</span>
-        <span class="ver-tag">v1.0</span>
+        <span>LyricPane</span>
       </a>
       <nav>
         <a href="#modes">Modes</a>
         <a href="#install">Install</a>
-        <a href="#specs">Privacy &amp; LRC</a>
+        <a href="#privacy">Privacy</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
         <button type="button" class="theme-btn" id="themeToggle">Dark</button>
@@ -466,224 +385,214 @@
     </header>
 
     <section class="hero">
-      <div>
-        <h1>Synced lyrics,<br/><em>without the noise.</em></h1>
-      </div>
-      <div class="hero-side">
-        <p class="hero-copy">
-          Free for macOS, Linux, Windows &amp; Android. No account login, offline <code>.lrc</code> priority, native Right-to-Left (RTL) text, and 0% idle CPU.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="#install" id="heroDownloadBtn">Download v1.0 ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/mhnajafi7/LyricPane/releases">All Releases</a>
-        </div>
-        <button type="button" class="vinyl-stamp" id="vinylStamp" title="Click to spin faster">
-          <span class="vinyl-disc" aria-hidden="true"></span>
-          <span id="vinylLabel">SIDE A · FREE EDITION · 5 VISUAL MODES</span>
-        </button>
+      <button type="button" class="hero-icon-btn" id="heroIconBtn" title="Boing">
+        <img class="hero-icon" src="assets/AppIcon.png" alt="LyricPane App Icon" />
+      </button>
+      <h1>Synced lyrics, quietly done.</h1>
+      <p class="sub">
+        Free for macOS, Linux, Windows, and Android. No sign-in, offline <code>.lrc</code> priority, native Right-to-Left (RTL) text, and 0% idle CPU.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install" id="heroDownloadBtn">Download v1.0</a>
+        <a class="quiet-link" href="https://github.com/mhnajafi7/LyricPane/releases">All releases →</a>
       </div>
     </section>
 
-    <div class="fact-bar" aria-label="Highlights">
-      <span><strong>4 Platforms</strong> · macOS / Linux / Win / Android</span>
-      <span><strong>Offline .lrc</strong> · Local files first</span>
-      <span><strong>Native RTL</strong> · Bidirectional text</span>
-      <span><strong>0% Idle CPU</strong> · Sleeps when hidden</span>
-    </div>
-
-    <!-- 01 · Interactive 5-Mode Stage (Right above the fold) -->
-    <div class="sec-head" id="modes" style="margin-top: 28px;">
-      <h2>Five visual modes, live.</h2>
-      <span class="sec-num">01 · Stage</span>
-    </div>
-
-    <div class="stage-box" aria-label="Interactive visual mode preview">
-      <div class="stage-top">
-        <div class="mode-tabs" role="tablist" aria-label="Visual modes">
-          <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="normal">01 Normal</button>
-          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="stars">02 Stars</button>
-          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="bigwords">03 Big Words</button>
-          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="terminal">04 Terminal</button>
-          <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="editorial">05 Editorial</button>
-        </div>
-        <div class="stage-ctrls">
-          <button type="button" class="ctrl-btn" id="stageSpeedBtn" title="Playback speed">1x</button>
-          <button type="button" class="ctrl-btn" id="stageRtlBtn" aria-pressed="false" title="Toggle RTL preview">RTL</button>
-          <button type="button" class="ctrl-btn on" id="stagePlayBtn" aria-pressed="true">Pause</button>
-        </div>
+    <!-- Live 5-Mode Stage -->
+    <section class="stage-wrap" id="modes" aria-label="Live visual modes preview">
+      <div class="stage-viewport" title="Click anywhere on the canvas for a subtle beat note">
+        <canvas id="stageCanvas" aria-label="Animated preview of LyricPane visual modes"></canvas>
       </div>
-      <div class="stage-view" title="Click anywhere on the canvas to drop notes">
-        <canvas id="stageCanvas" aria-label="Animated preview of LyricPane modes"></canvas>
+      <div class="stage-controls-row">
+        <div class="mode-pills" role="tablist" aria-label="Visual modes">
+          <button type="button" class="mode-pill active" role="tab" aria-selected="true" data-mode="normal">Normal</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="stars">Stars</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="bigwords">Big Words</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="terminal">Terminal</button>
+          <button type="button" class="mode-pill" role="tab" aria-selected="false" data-mode="editorial">Editorial</button>
+        </div>
+        <div class="mini-ctrls">
+          <button type="button" class="mini-btn" id="stageSpeedBtn" title="Playback speed">1x</button>
+          <button type="button" class="mini-btn" id="stageRtlBtn" aria-pressed="false" title="Toggle Right-to-Left preview">RTL</button>
+          <button type="button" class="mini-btn on" id="stagePlayBtn" aria-pressed="true">Pause</button>
+        </div>
       </div>
       <div class="stage-caption">
-        <div id="modeCaption"><strong>01 Normal</strong> 3-row karaoke glide over album artwork with a glass scrubber.</div>
-        <span class="stage-tap-note" id="stageStatus">click canvas for notes ♪</span>
+        <span id="modeCaption">3-row karaoke glide over album artwork with a glass scrubber.</span>
+        <span class="hint" id="stageStatus">Tap stage for notes ♪</span>
       </div>
-    </div>
+    </section>
 
-    <!-- 02 · Install -->
-    <div class="sec-head" id="install">
-      <h2>Install in under a minute.</h2>
-      <span class="sec-num">02 · Download</span>
-    </div>
+    <!-- Quiet Highlights -->
+    <section class="highlights" aria-label="Highlights">
+      <div class="hl">
+        <strong>4 Platforms</strong>
+        <span>macOS, Linux, Windows, Android</span>
+      </div>
+      <div class="hl">
+        <strong>Offline .lrc first</strong>
+        <span>Local files before network</span>
+      </div>
+      <div class="hl">
+        <strong>Native RTL</strong>
+        <span>Automatic bidirectional text</span>
+      </div>
+      <div class="hl">
+        <strong>0% idle CPU</strong>
+        <span>Sleeps when paused or hidden</span>
+      </div>
+    </section>
 
-    <div class="os-bar" role="tablist" aria-label="Select operating system">
-      <button type="button" class="os-tab active" role="tab" aria-selected="true" data-os="macOS" aria-controls="panel-macOS"><span class="os-dot" aria-hidden="true"></span>macOS</button>
-      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Linux" aria-controls="panel-Linux"><span class="os-dot" aria-hidden="true"></span>Linux</button>
-      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Windows" aria-controls="panel-Windows"><span class="os-dot" aria-hidden="true"></span>Windows</button>
-      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Android" aria-controls="panel-Android"><span class="os-dot" aria-hidden="true"></span>Android</button>
+    <!-- Install -->
+    <h2 class="sec-title" id="install">Install</h2>
+    <div class="os-tabs" role="tablist" aria-label="Select operating system">
+      <button type="button" class="os-tab active" role="tab" aria-selected="true" data-os="macOS" aria-controls="panel-macOS"><span class="dot" aria-hidden="true"></span>macOS</button>
+      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Linux" aria-controls="panel-Linux"><span class="dot" aria-hidden="true"></span>Linux</button>
+      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Windows" aria-controls="panel-Windows"><span class="dot" aria-hidden="true"></span>Windows</button>
+      <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="Android" aria-controls="panel-Android"><span class="dot" aria-hidden="true"></span>Android</button>
     </div>
 
     <section class="install-panel active" id="panel-macOS" role="tabpanel" data-os="macOS">
-      <div class="os-meta"><span class="os-you">YOUR OS</span> Apple Silicon (arm64) · macOS 13+ · ~2.6 MB DMG</div>
+      <div class="os-meta"><span class="os-badge">Your OS</span> Apple Silicon (arm64) · macOS 13+ · ~2.6 MB DMG</div>
       <ol class="steps">
         <li>Download <code>LyricPane-1.0.0-arm64.dmg</code> and drag <strong>LyricPane.app</strong> to Applications.</li>
-        <li>Open it once, then allow via <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or run below):</li>
+        <li>Open once, then allow in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (or clear quarantine):</li>
       </ol>
       <pre>xattr -dr com.apple.quarantine /Applications/LyricPane.app</pre>
       <div class="install-actions">
-        <a class="btn btn-ink" href="https://github.com/mhnajafi7/LyricPane/releases">Download for macOS →</a>
-        <a class="btn btn-ghost" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
+        <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for macOS</a>
+        <a class="quiet-link" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
       </div>
     </section>
 
     <section class="install-panel" id="panel-Linux" role="tabpanel" data-os="Linux">
-      <div class="os-meta"><span class="os-you">YOUR OS</span> x86_64 (amd64) · Ubuntu 22.04+ / Debian 12+ (.deb) &amp; AppImage</div>
+      <div class="os-meta"><span class="os-badge">Your OS</span> x86_64 (amd64) · Ubuntu 22.04+ / Debian 12+ (.deb) &amp; AppImage</div>
       <ol class="steps">
         <li><strong>Ubuntu / Debian / Mint:</strong></li>
       </ol>
       <pre>sudo apt install ./lyricpane_1.0.0_amd64.deb</pre>
-      <ol class="steps" style="counter-reset: st 1;">
+      <ol class="steps" start="2">
         <li><strong>Universal AppImage:</strong></li>
       </ol>
       <pre>chmod +x lyricpane_1.0.0_amd64.AppImage &amp;&amp; ./lyricpane_1.0.0_amd64.AppImage</pre>
-      <ol class="steps" style="counter-reset: st 2;">
-        <li><strong>NVIDIA + Wayland blank window?</strong> Launch with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</code>.</li>
+      <ol class="steps" start="3">
+        <li><strong>NVIDIA + Wayland blank window?</strong> Run with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</code>.</li>
       </ol>
       <div class="install-actions">
-        <a class="btn btn-ink" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Linux →</a>
-        <a class="btn btn-ghost" href="linux-synced-lyrics.html">Linux Guide</a>
-        <a class="btn btn-ghost" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
+        <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Linux</a>
+        <a class="btn btn-soft" href="linux-synced-lyrics.html">Linux Guide</a>
+        <a class="quiet-link" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
       </div>
     </section>
 
     <section class="install-panel" id="panel-Windows" role="tabpanel" data-os="Windows">
-      <div class="os-meta"><span class="os-you">YOUR OS</span> Windows 10 / 11 (x64) · Per-user NSIS installer</div>
+      <div class="os-meta"><span class="os-badge">Your OS</span> Windows 10 / 11 (x64) · Per-user NSIS installer</div>
       <ol class="steps">
-        <li>Run <code>LyricPane_1.0.0_x64-setup.exe</code> (installs under <code>%LOCALAPPDATA%</code>, no admin needed).</li>
-        <li>On Windows SmartScreen, choose <strong>More info → Run anyway</strong>. Closes cleanly to the system tray at 0% CPU.</li>
+        <li>Run <code>LyricPane_1.0.0_x64-setup.exe</code> (installs in <code>%LOCALAPPDATA%</code> without admin rights).</li>
+        <li>On SmartScreen, click <strong>More info → Run anyway</strong>. Closes to the system tray at 0% CPU.</li>
       </ol>
       <div class="install-actions">
-        <a class="btn btn-ink" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Windows →</a>
-        <a class="btn btn-ghost" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
+        <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Windows</a>
+        <a class="quiet-link" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
       </div>
     </section>
 
     <section class="install-panel" id="panel-Android" role="tabpanel" data-os="Android">
-      <div class="os-meta"><span class="os-you">YOUR OS</span> Android 8.0+ (arm64-v8a) · Direct APK</div>
+      <div class="os-meta"><span class="os-badge">Your OS</span> Android 8.0+ (arm64-v8a) · Direct APK</div>
       <ol class="steps">
-        <li>Install <code>LyricPane-free-android.apk</code> (enable unknown apps if prompted).</li>
-        <li>Finish the one-time setup prompt on first launch to detect active playback. No account or mic access.</li>
+        <li>Install <code>LyricPane-free-android.apk</code> (allow unknown apps if prompted).</li>
+        <li>Complete the one-time setup prompt on first launch so LyricPane can detect active playback.</li>
       </ol>
       <div class="install-actions">
-        <a class="btn btn-ink" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Android →</a>
-        <a class="btn btn-ghost" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
+        <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Android</a>
+        <a class="quiet-link" href="https://github.com/mhnajafi7/LyricPane/releases">SHA256SUMS.txt</a>
       </div>
     </section>
 
-    <!-- 03 · Privacy & Offline Specs (Compact 2-Column Sheet) -->
-    <div class="sec-head" id="specs">
-      <h2>Privacy, offline .lrc &amp; keys.</h2>
-      <span class="sec-num">03 · Spec Sheet</span>
-    </div>
-
-    <section class="spec-grid">
-      <div class="spec-col" id="privacy">
-        <h3>What Leaves Your Device</h3>
-        <ul class="kv-list">
+    <!-- Privacy & Offline .LRC -->
+    <h2 class="sec-title" id="privacy">Privacy &amp; Offline .LRC</h2>
+    <section class="cols" id="specs">
+      <div class="col">
+        <h3>What leaves your device</h3>
+        <ul class="info-list">
           <li>
-            <span class="kv-label">Never sent</span>
-            Zero audio, zero microphone capture, no music accounts, no analytics.
+            <strong>Never sent</strong>
+            No microphone or system audio, no music accounts, no analytics or listening history.
           </li>
           <li>
-            <span class="kv-label">When fetching online</span>
-            Local <code>.lrc</code> files are checked first. Only when needed is <strong>basic track metadata (title, artist, album, and duration)</strong> used to fetch synced lyrics and cover artwork.
+            <strong>Online lookup</strong>
+            Local <code>.lrc</code> files are checked first. Only when needed is basic track metadata (title, artist, album, and duration) used to fetch synced lyrics and cover artwork.
           </li>
           <li>
-            <span class="kv-label">Desktop access &amp; updates</span>
-            No microphone, screen recording, or accessibility permissions. Update checks read only the public version number—downloads are always manual.
+            <strong>Permissions &amp; updates</strong>
+            No microphone, screen recording, or accessibility permissions on desktop. Version checks read only the public release number.
           </li>
         </ul>
       </div>
 
-      <div class="spec-col">
-        <h3>Local .LRC Folders &amp; Shortcuts</h3>
-        <ul class="kv-list">
+      <div class="col">
+        <h3>Local .lrc folders &amp; shortcuts</h3>
+        <ul class="info-list">
           <li>
-            <span class="kv-label">macOS</span>
+            <strong>macOS</strong>
             <code>~/Library/Application Support/LyricPane/Lyrics/</code>
           </li>
           <li>
-            <span class="kv-label">Linux</span>
+            <strong>Linux</strong>
             <code>~/.local/share/lyricpane/Lyrics/</code>
           </li>
           <li>
-            <span class="kv-label">Windows</span>
+            <strong>Windows</strong>
             <code>%LOCALAPPDATA%\LyricPane\Lyrics\</code>
           </li>
           <li>
-            <span class="kv-label">Fullscreen &amp; Sync</span>
-            <span class="kbd">⌘L</span> / <span class="kbd">Ctrl+L</span> / <span class="kbd">F11</span> to toggle · <span class="kbd">Esc</span> to exit · Auto Bluetooth/DAC latency offset.
+            <strong>Fullscreen &amp; sync</strong>
+            <span class="kbd">⌘L</span> / <span class="kbd">Ctrl+L</span> / <span class="kbd">F11</span> · <span class="kbd">Esc</span> to exit · Auto Bluetooth/DAC latency compensation.
           </li>
         </ul>
-        <div class="inline-guides">
-          <a href="offline-lrc-lyrics.html">Offline .LRC Guide →</a>
-          <a href="linux-synced-lyrics.html">Linux Guide →</a>
+        <div class="text-links">
+          <a href="offline-lrc-lyrics.html">Offline .LRC Guide</a>
+          <a href="linux-synced-lyrics.html">Linux Guide</a>
         </div>
       </div>
     </section>
 
-    <!-- 04 · Short FAQ -->
-    <div class="sec-head" id="faq">
-      <h2>Quick answers.</h2>
-      <span class="sec-num">04 · FAQ</span>
-    </div>
-
-    <section class="faq-list">
+    <!-- FAQ -->
+    <h2 class="sec-title" id="faq">FAQ</h2>
+    <section class="faq">
       <details>
-        <summary>Lyrics feel slightly out of sync?</summary>
-        <div class="ans"><strong>Pause and resume playback once</strong> so your player refreshes its timestamp. For steady Bluetooth/DAC delay, nudge the offset in settings.</div>
+        <summary>Lyrics are slightly out of sync?</summary>
+        <div class="ans"><strong>Pause and resume playback once</strong> so your player refreshes its timestamp. For steady Bluetooth or DAC delay, fine-tune the timing offset in settings.</div>
       </details>
       <details>
-        <summary>Which players and scripts are supported?</summary>
-        <div class="ans">Spotify, Apple Music, YouTube / YouTube Music in browsers, VLC, and local players—no browser extension required. Right-to-Left (RTL) and mixed bidirectional lines are handled automatically.</div>
+        <summary>Which players and scripts work?</summary>
+        <div class="ans">Spotify, Apple Music, YouTube and YouTube Music in browsers, VLC, and local players—no browser extension needed. Right-to-Left (RTL) and mixed bidirectional lines are supported automatically.</div>
       </details>
       <details>
-        <summary>Why is there a Gatekeeper or SmartScreen prompt?</summary>
-        <div class="ans">v1.0 installers are ad-hoc / unsigned. Use <strong>Open Anyway</strong> on macOS or <strong>More info → Run anyway</strong> on Windows, and check <code>SHA256SUMS.txt</code> on Releases.</div>
+        <summary>Why does Gatekeeper or SmartScreen warn?</summary>
+        <div class="ans">v1.0 installers are ad-hoc / unsigned. Choose <strong>Open Anyway</strong> on macOS or <strong>More info → Run anyway</strong> on Windows, and verify against <code>SHA256SUMS.txt</code>.</div>
       </details>
       <details>
         <summary>Lock Screen support &amp; uninstalling?</summary>
-        <div class="ans"><strong>macOS</strong> integrates natively with the Lock Screen; Linux and Windows use Fullscreen Stage (<span class="kbd">F11</span>). Uninstall by trashing the macOS app, running <code>sudo apt remove lyricpane</code>, or removing from Windows Installed Apps.</div>
+        <div class="ans"><strong>macOS</strong> integrates natively with the Lock Screen; Linux and Windows use Fullscreen Stage (<span class="kbd">F11</span>). Uninstall by moving the macOS app to Trash, running <code>sudo apt remove lyricpane</code>, or via Windows Installed Apps.</div>
       </details>
       <details>
-        <summary>Is it open source?</summary>
+        <summary>Is LyricPane open source?</summary>
         <div class="ans">LyricPane Free is free with no ads or sign-in; core app source is private, while releases, checksums, and issue tracking live on GitHub.</div>
       </details>
     </section>
 
-    <!-- Side B · Pro -->
-    <section class="pro-strip" id="pro" aria-label="LyricPane Pro">
+    <!-- Quiet Pro Note -->
+    <section class="pro-row" id="pro" aria-label="LyricPane Pro">
       <div>
-        <div class="pro-kicker">Side B · Coming Soon</div>
         <h2>LyricPane Pro</h2>
-        <p>Free stays free. Pro adds custom RTL/LTR fonts, color &amp; blur tuning, transparent click-through Quick Overlay, and target display routing.</p>
+        <p>Free stays free. Pro will add custom RTL/LTR fonts, color &amp; blur tuning, click-through Quick Overlay, and target display selection.</p>
       </div>
-      <span class="pro-pill">IN THE WORKS</span>
+      <span class="pro-tag">Coming soon</span>
     </section>
 
     <footer>
-      <div>LyricPane · No mic, no tracking, no sign-in · by <a href="https://github.com/mhnajafi7" style="text-decoration: underline; text-underline-offset: 3px;">mhnajafi7</a></div>
+      <div>LyricPane · by <a href="https://github.com/mhnajafi7" style="color: var(--ink); text-decoration: none; font-weight: 500;">mhnajafi7</a></div>
       <div class="foot-links">
         <a href="https://github.com/mhnajafi7/LyricPane">GitHub</a>
         <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
@@ -698,14 +607,13 @@
   <!-- UX Script -->
   <script>
     (function () {
-      // Theme toggle (Light print default / Graphite & Bone dark)
       var root = document.documentElement;
       var toggleBtn = document.getElementById("themeToggle");
       var metaColor = document.getElementById("metaThemeColor");
       function syncTheme() {
         var dark = root.getAttribute("data-theme") === "dark";
         if (toggleBtn) toggleBtn.textContent = dark ? "Light" : "Dark";
-        if (metaColor) metaColor.setAttribute("content", dark ? "#121213" : "#F4F1EA");
+        if (metaColor) metaColor.setAttribute("content", dark ? "#111112" : "#FCFCFB");
       }
       syncTheme();
       if (toggleBtn) {
@@ -717,15 +625,13 @@
         });
       }
 
-      // Playful vinyl spin toggle
-      var stamp = document.getElementById("vinylStamp");
-      var vLabel = document.getElementById("vinylLabel");
-      if (stamp) {
-        stamp.addEventListener("click", function () {
-          var fast = stamp.classList.toggle("turbo");
-          if (vLabel) vLabel.textContent = fast
-            ? "45 RPM · SPINNING FREE · 5 VISUAL MODES"
-            : "SIDE A · FREE EDITION · 5 VISUAL MODES";
+      // Subtle playful icon bounce on click
+      var iconBtn = document.getElementById("heroIconBtn");
+      if (iconBtn) {
+        iconBtn.addEventListener("click", function () {
+          iconBtn.classList.remove("boing");
+          void iconBtn.offsetWidth;
+          iconBtn.classList.add("boing");
         });
       }
 
@@ -759,7 +665,7 @@
         wrap.appendChild(btn);
       });
 
-      // OS Install tabs with auto-detection & ARIA keyboard navigation
+      // OS Install tabs + auto-detection + ARIA keyboard navigation
       var tabs = Array.prototype.slice.call(document.querySelectorAll(".os-tab"));
       var panels = Array.prototype.slice.call(document.querySelectorAll(".install-panel"));
       function activateOS(osName, focus) {
@@ -797,7 +703,7 @@
 
       if (detected) {
         var heroBtn = document.getElementById("heroDownloadBtn");
-        if (heroBtn) heroBtn.textContent = "Download for " + detected + " ↓";
+        if (heroBtn) heroBtn.textContent = "Download for " + detected;
         tabs.forEach(function (t) { if (t.getAttribute("data-os") === detected) t.classList.add("detected"); });
         panels.forEach(function (p) { if (p.getAttribute("data-os") === detected) p.classList.add("detected"); });
         activateOS(detected, false);
@@ -805,13 +711,13 @@
     })();
   </script>
 
-  <!-- Interactive 5-Mode Stage Script -->
+  <!-- Live 5-Mode Stage -->
   <script>
     (function () {
       var canvas = document.getElementById("stageCanvas");
       if (!canvas || !canvas.getContext) return;
       var ctx = canvas.getContext("2d");
-      var modeBtns = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+      var pills = Array.prototype.slice.call(document.querySelectorAll(".mode-pill"));
       var playBtn = document.getElementById("stagePlayBtn");
       var rtlBtn = document.getElementById("stageRtlBtn");
       var speedBtn = document.getElementById("stageSpeedBtn");
@@ -819,48 +725,45 @@
       var statusEl = document.getElementById("stageStatus");
 
       var CAPTIONS = {
-        normal:    "<strong>01 Normal</strong> 3-row karaoke glide over album artwork with a glass scrubber.",
-        stars:     "<strong>02 Stars</strong> Word-by-word constellation arcs drifting across a quiet starfield.",
-        bigwords:  "<strong>03 Big Words</strong> High-contrast, room-scale word beats built for second screens.",
-        terminal:  "<strong>04 Terminal</strong> Monospace live typewriter stream with subtle CRT scanlines.",
-        editorial: "<strong>05 Editorial</strong> Warm print poster layout with gentle camera drift and serif type."
+        normal:    "3-row karaoke glide over album artwork with a glass scrubber.",
+        stars:     "Word-by-word constellation arcs drifting across a quiet starfield.",
+        bigwords:  "Room-scale kinetic words built for secondary displays.",
+        terminal:  "Monospace live typewriter stream with subtle CRT scanlines.",
+        editorial: "Warm print poster layout with gentle camera drift and serif type."
       };
-      var MODE_INK = {
-        normal: "#F26A4B", stars: "#A5B4FC", bigwords: "#D97706", terminal: "#34D399", editorial: "#B8295A"
+      var NOTE_COL = {
+        normal: "#FF8B73", stars: "#A5B4FC", bigwords: "#EA580C", terminal: "#34D399", editorial: "#BE185D"
       };
       var LTR = [
-        { t: 0.0, dur: 3.4, text: "Sunlight across the record sleeve", words: ["Sunlight", "across", "the", "record", "sleeve"] },
-        { t: 3.4, dur: 3.6, text: "Every lyric right on the beat", words: ["Every", "lyric", "right", "on", "the", "beat"] },
-        { t: 7.0, dur: 3.4, text: "Zero clutter inside the frame", words: ["Zero", "clutter", "inside", "the", "frame"] },
-        { t: 10.4, dur: 3.6, text: "Turn it up and let it breathe", words: ["Turn", "it", "up", "and", "let", "it", "breathe"] }
+        { t: 0.0, dur: 3.4, text: "Morning light across the desk", words: ["Morning", "light", "across", "the", "desk"] },
+        { t: 3.4, dur: 3.6, text: "Every word right on the beat", words: ["Every", "word", "right", "on", "the", "beat"] },
+        { t: 7.0, dur: 3.4, text: "Nothing extra inside the frame", words: ["Nothing", "extra", "inside", "the", "frame"] },
+        { t: 10.4, dur: 3.6, text: "Press play and let it breathe", words: ["Press", "play", "and", "let", "it", "breathe"] }
       ];
       var RTL = [
-        { t: 0.0, dur: 3.4, text: "نور صبح روی جلد صفحه", words: ["نور", "صبح", "روی", "جلد", "صفحه"] },
+        { t: 0.0, dur: 3.4, text: "نور صبح روی شیشه‌ی پنجره", words: ["نور", "صبح", "روی", "شیشه‌ی", "پنجره"] },
         { t: 3.4, dur: 3.6, text: "هر واژه دقیق روی ضرب آهنگ", words: ["هر", "واژه", "دقیق", "روی", "ضرب", "آهنگ"] },
-        { t: 7.0, dur: 3.4, text: "بی‌هیاهو در قاب تصویر", words: ["بی‌هیاهو", "در", "قاب", "تصویر"] },
-        { t: 10.4, dur: 3.6, text: "صدا را بالا ببر و گوش کن", words: ["صدا", "را", "بالا", "ببر", "و", "گوش", "کن"] }
+        { t: 7.0, dur: 3.4, text: "بی‌هیاهو در قاب موسیقی", words: ["بی‌هیاهو", "در", "قاب", "موسیقی"] },
+        { t: 10.4, dur: 3.6, text: "پخش کن و آرام گوش بده", words: ["پخش", "کن", "و", "آرام", "گوش", "بده"] }
       ];
-      var LOOP = 14.0;
-      var SPEEDS = [1.0, 1.4, 0.75];
-      var speedIdx = 0;
-
+      var LOOP = 14.0, SPEEDS = [1.0, 1.4, 0.75], speedIdx = 0;
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var mode = "normal", rtl = false, playing = !reduced, inView = true;
       var elapsed = 3.9, lastTs = null, rafId = null, notes = [];
 
       var stars = [];
-      for (var s = 0; s < 48; s++) {
+      for (var s = 0; s < 46; s++) {
         var sd = (s + 1) * 9301 + 49297;
         stars.push({ x: ((sd * 37) % 1000) / 1000, y: ((sd * 73) % 1000) / 1000, r: 0.8 + ((sd % 14) / 10), p: (sd % 628) / 100 });
       }
 
       function spawnNotes(x, y) {
         var glyphs = ["♪", "♫", "✦"];
-        var col = MODE_INK[mode] || "#D94826";
-        for (var i = 0; i < 7; i++) {
-          var a = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
-          var sp = 42 + Math.random() * 64;
-          notes.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 24, life: 1, sz: 14 + Math.random() * 7, g: glyphs[i % glyphs.length], c: col });
+        var col = NOTE_COL[mode] || "#E8593C";
+        for (var i = 0; i < 6; i++) {
+          var a = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+          var sp = 40 + Math.random() * 58;
+          notes.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 24, life: 1, sz: 14 + Math.random() * 6, g: glyphs[i % glyphs.length], c: col });
         }
         if (rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); }
       }
@@ -873,18 +776,17 @@
         rtlBtn.setAttribute("aria-pressed", rtl ? "true" : "false");
         speedBtn.textContent = SPEEDS[speedIdx] + "x";
         speedBtn.classList.toggle("on", speedIdx !== 0);
-        if (statusEl) statusEl.textContent = (playing && inView && !document.hidden) ? "click canvas for notes ♪" : "paused · 0% idle";
+        if (statusEl) statusEl.textContent = (playing && inView && !document.hidden) ? "Tap stage for notes ♪" : "Paused · 0% idle";
       }
 
       function setMode(m) {
         mode = m;
-        document.documentElement.setAttribute("data-accent", m);
-        modeBtns.forEach(function (b) {
+        pills.forEach(function (b) {
           var on = b.getAttribute("data-mode") === m;
           b.classList.toggle("active", on);
           b.setAttribute("aria-selected", on ? "true" : "false");
         });
-        if (captionEl && CAPTIONS[m]) captionEl.innerHTML = CAPTIONS[m];
+        if (captionEl && CAPTIONS[m]) captionEl.textContent = CAPTIONS[m];
         render(elapsed);
       }
 
@@ -916,19 +818,24 @@
         var w = canvas.clientWidth, h = canvas.clientHeight;
         if (!w || !h) return;
         var st = getState(t);
-        var fSans = '"DM Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-        var fSerif = '"Fraunces", Georgia, serif';
-        var fMono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+        var fSans = '"Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+        var fSerif = 'Georgia, "Times New Roman", serif';
+        var fMono = '"JetBrains Mono", ui-monospace, Menlo, monospace';
         var dir = rtl ? "rtl" : "ltr";
         ctx.direction = dir;
 
         if (mode === "normal") {
-          ctx.fillStyle = "#1E1918";
+          var bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, "#1D1B22");
+          bg.addColorStop(1, "#2A2024");
+          ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
-          var g = ctx.createRadialGradient(w * (0.42 + 0.08 * Math.sin(t * 0.5)), h * 0.42, 10, w * 0.5, h * 0.5, w * 0.65);
-          g.addColorStop(0, "rgba(217, 72, 38, 0.36)");
-          g.addColorStop(0.6, "rgba(180, 98, 42, 0.14)");
-          g.addColorStop(1, "rgba(20, 18, 17, 0)");
+
+          var gx = w * (0.45 + 0.08 * Math.sin(t * 0.5));
+          var g = ctx.createRadialGradient(gx, h * 0.42, 10, gx, h * 0.48, w * 0.58);
+          g.addColorStop(0, "rgba(232, 89, 60, 0.34)");
+          g.addColorStop(0.55, "rgba(245, 158, 11, 0.14)");
+          g.addColorStop(1, "rgba(24, 22, 26, 0)");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, w, h);
 
@@ -939,29 +846,34 @@
 
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.font = "500 " + Math.max(13, Math.round(w * 0.024)) + "px " + fSans;
-          ctx.fillStyle = "rgba(244, 241, 234, 0.34)";
-          ctx.fillText(prev, w * 0.5, h * 0.30 + dy * 0.5);
+          ctx.fillStyle = "rgba(252, 250, 246, 0.34)";
+          ctx.fillText(prev, w * 0.5, h * 0.31 + dy * 0.5);
 
           ctx.font = "700 " + Math.max(20, Math.round(w * 0.04)) + "px " + fSans;
-          ctx.fillStyle = "#F7F4EC";
+          ctx.fillStyle = "#FCFBF8";
           ctx.fillText(st.line.text, w * 0.5, h * 0.47 + dy);
 
           ctx.font = "500 " + Math.max(13, Math.round(w * 0.024)) + "px " + fSans;
-          ctx.fillStyle = "rgba(244, 241, 234, 0.34)";
-          ctx.fillText(next, w * 0.5, h * 0.64 + dy * 0.5);
+          ctx.fillStyle = "rgba(252, 250, 246, 0.34)";
+          ctx.fillText(next, w * 0.5, h * 0.63 + dy * 0.5);
 
           var pad = Math.max(24, w * 0.12), bw = w - pad * 2, by = h - 32;
-          ctx.fillStyle = "rgba(244, 241, 234, 0.18)";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
           ctx.fillRect(pad, by, bw, 3.5);
-          ctx.fillStyle = "#F06A4A";
+          ctx.fillStyle = "#FCFCFB";
           ctx.fillRect(pad, by, bw * (t / LOOP), 3.5);
-          ctx.direction = "ltr"; ctx.font = "500 11px " + fMono;
-          ctx.fillStyle = "rgba(244, 241, 234, 0.72)";
+          ctx.direction = "ltr"; ctx.font = "400 11px " + fMono;
+          ctx.fillStyle = "rgba(252, 250, 246, 0.65)";
           ctx.textAlign = "left"; ctx.fillText(fmt(t), pad, by - 12);
           ctx.textAlign = "right"; ctx.fillText(fmt(LOOP), pad + bw, by - 12);
         } else if (mode === "stars") {
-          ctx.fillStyle = "#111526";
+          ctx.fillStyle = "#111322";
           ctx.fillRect(0, 0, w, h);
+          var neb = ctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.45, w * 0.55);
+          neb.addColorStop(0, "rgba(99, 102, 241, 0.24)");
+          neb.addColorStop(1, "rgba(17, 19, 34, 0)");
+          ctx.fillStyle = neb; ctx.fillRect(0, 0, w, h);
+
           stars.forEach(function (st0) {
             var tw = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.3 + st0.p));
             ctx.fillStyle = "rgba(224, 231, 255, " + (tw * 0.7).toFixed(2) + ")";
@@ -978,7 +890,7 @@
             var p1 = pts[k], p2 = pts[k + 1];
             ctx.beginPath(); ctx.moveTo(p1.x, p1.y);
             ctx.quadraticCurveTo((p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5 - 24, p2.x, p2.y);
-            ctx.strokeStyle = k < st.wi ? "rgba(165, 180, 252, 0.75)" : "rgba(165, 180, 252, 0.18)";
+            ctx.strokeStyle = k < st.wi ? "rgba(165, 180, 252, 0.78)" : "rgba(165, 180, 252, 0.18)";
             ctx.lineWidth = k < st.wi ? 1.8 : 1;
             ctx.stroke();
           }
@@ -986,85 +898,84 @@
           for (var j = 0; j < pts.length; j++) {
             var pt = pts[j], lit = j <= st.wi, cur = j === st.wi;
             if (cur) {
-              ctx.fillStyle = "rgba(129, 140, 248, 0.28)";
+              ctx.fillStyle = "rgba(129, 140, 248, 0.30)";
               ctx.beginPath(); ctx.arc(pt.x, pt.y, 16, 0, Math.PI * 2); ctx.fill();
             }
             ctx.fillStyle = cur ? "#FFFFFF" : (lit ? "#C7D2FE" : "rgba(199, 210, 254, 0.34)");
             ctx.beginPath(); ctx.arc(pt.x, pt.y, cur ? 5 : 3, 0, Math.PI * 2); ctx.fill();
-            ctx.font = (cur ? "700 " : "500 ") + Math.max(12, Math.round(w * (cur ? 0.024 : 0.019))) + "px " + fSans;
+            ctx.font = (cur ? "600 " : "400 ") + Math.max(12, Math.round(w * (cur ? 0.024 : 0.019))) + "px " + fSans;
             ctx.fillStyle = cur ? "#FFFFFF" : (lit ? "rgba(224, 231, 255, 0.82)" : "rgba(199, 210, 254, 0.3)");
             ctx.fillText(pt.word, pt.x, pt.y + 14);
           }
         } else if (mode === "bigwords") {
-          ctx.fillStyle = "#F4EBD9";
+          ctx.fillStyle = "#FBF5EB";
           ctx.fillRect(0, 0, w, h);
           var word = st.line.words[st.wi] || "";
           var prevW = st.wi > 0 ? st.line.words[st.wi - 1] : "";
-          var pop = 1 + 0.14 * Math.exp(-st.wFrac * 6);
+          var pop = 1 + 0.13 * Math.exp(-st.wFrac * 6);
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           if (prevW) {
-            ctx.font = "600 " + Math.max(16, Math.round(w * 0.03)) + "px " + fSerif;
-            ctx.fillStyle = "rgba(22, 21, 19, 0.20)";
-            ctx.fillText(prevW, w * 0.5, h * 0.24);
+            ctx.font = "500 " + Math.max(16, Math.round(w * 0.029)) + "px " + fSans;
+            ctx.fillStyle = "rgba(20, 20, 19, 0.18)";
+            ctx.fillText(prevW, w * 0.5, h * 0.25);
           }
           ctx.save(); ctx.translate(w * 0.5, h * 0.49); ctx.scale(pop, pop);
-          ctx.font = "700 " + Math.max(40, Math.round(w * 0.105)) + "px " + fSerif;
-          ctx.fillStyle = "#161513";
+          ctx.font = "700 " + Math.max(40, Math.round(w * 0.10)) + "px " + fSans;
+          ctx.fillStyle = "#141413";
           ctx.fillText(word, 0, 0);
           ctx.restore();
-          ctx.font = "500 " + Math.max(12, Math.round(w * 0.019)) + "px " + fMono;
-          ctx.fillStyle = "#C26800";
-          ctx.fillText(st.line.text, w * 0.5, h * 0.82);
+          ctx.font = "500 " + Math.max(12, Math.round(w * 0.019)) + "px " + fSans;
+          ctx.fillStyle = "rgba(232, 89, 60, 0.85)";
+          ctx.fillText(st.line.text, w * 0.5, h * 0.81);
         } else if (mode === "terminal") {
-          ctx.fillStyle = "#101613";
+          ctx.fillStyle = "#101412";
           ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "rgba(52, 211, 153, 0.03)";
+          ctx.fillStyle = "rgba(52, 211, 153, 0.025)";
           for (var y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
-          var px = Math.max(24, w * 0.08), fs = Math.max(12, Math.round(w * 0.022));
-          ctx.font = "500 " + fs + "px " + fMono; ctx.textBaseline = "middle";
+          var px = Math.max(24, w * 0.08), fs = Math.max(12, Math.round(w * 0.021));
+          ctx.font = "400 " + fs + "px " + fMono; ctx.textBaseline = "middle";
           ctx.direction = "ltr"; ctx.textAlign = "left";
           ctx.fillStyle = "#34D399";
-          ctx.fillText("lyricpane@stage:~$ stream --sync=live", px, h * 0.20);
+          ctx.fillText("lyricpane:~$ stream --sync=live", px, h * 0.21);
           ctx.direction = dir; ctx.textAlign = rtl ? "right" : "left";
           var ax = rtl ? (w - px) : px;
           var hL = st.list[(st.idx - 1 + st.list.length) % st.list.length];
-          ctx.fillStyle = "rgba(167, 243, 208, 0.36)";
-          ctx.fillText("[" + fmt(hL.t) + "]  " + hL.text, ax, h * 0.41);
+          ctx.fillStyle = "rgba(167, 243, 208, 0.34)";
+          ctx.fillText("[" + fmt(hL.t) + "]  " + hL.text, ax, h * 0.42);
           var ch = Math.max(1, Math.ceil(st.line.text.length * Math.min(1, st.local * 1.22)));
           var curB = Math.floor(t * 2.8) % 2 === 0 ? " ▌" : "";
           ctx.fillStyle = "#ECFDF5";
           ctx.fillText("[" + fmt(st.line.t) + "] > " + st.line.text.slice(0, ch) + curB, ax, h * 0.57);
           var up = st.list[(st.idx + 1) % st.list.length];
-          ctx.fillStyle = "rgba(110, 231, 183, 0.28)";
-          ctx.fillText("[" + fmt(up.t) + "] · " + up.text, ax, h * 0.73);
+          ctx.fillStyle = "rgba(110, 231, 183, 0.26)";
+          ctx.fillText("[" + fmt(up.t) + "] · " + up.text, ax, h * 0.72);
         } else if (mode === "editorial") {
           var panX = Math.sin(t * 0.45) * 12, panY = Math.cos(t * 0.35) * 7;
-          ctx.fillStyle = "#F6F2EA";
+          ctx.fillStyle = "#F6F3EC";
           ctx.fillRect(0, 0, w, h);
           var pw = w * 0.38, ph = h * 0.68;
           var rx = (rtl ? w * 0.08 : w * 0.54) + panX, ry = h * 0.16 + panY;
-          ctx.fillStyle = "#EAE2D3";
+          var eg = ctx.createLinearGradient(rx, ry, rx + pw, ry + ph);
+          eg.addColorStop(0, "rgba(190, 24, 93, 0.14)");
+          eg.addColorStop(1, "rgba(232, 89, 60, 0.08)");
+          ctx.fillStyle = eg;
           ctx.fillRect(rx, ry, pw, ph);
-          ctx.strokeStyle = "#161513"; ctx.lineWidth = 1.2;
-          ctx.strokeRect(rx, ry, pw, ph);
-          ctx.fillStyle = "rgba(184, 41, 90, 0.18)";
-          ctx.beginPath(); ctx.arc(rx + pw * 0.5, ry + ph * 0.5, Math.min(pw, ph) * 0.32, 0, Math.PI * 2); ctx.fill();
 
           ctx.direction = "ltr"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-          ctx.font = "600 10.5px " + fMono; ctx.fillStyle = "#B8295A";
-          ctx.fillText("NO. 05 · EDITORIAL PRINT", 28, 22);
-          ctx.fillStyle = "rgba(22, 21, 19, 0.14)"; ctx.fillRect(28, 42, w - 56, 1);
-          ctx.fillStyle = "#B8295A"; ctx.fillRect(28, 42, (w - 56) * (t / LOOP), 2);
+          ctx.font = "500 10.5px " + fMono; ctx.fillStyle = "rgba(20, 20, 19, 0.45)";
+          ctx.fillText("EDITORIAL · LIVE STAGE", 28, 22);
+          ctx.fillStyle = "rgba(20, 20, 19, 0.10)"; ctx.fillRect(28, 42, w - 56, 1);
+          ctx.fillStyle = "#141413"; ctx.fillRect(28, 42, (w - 56) * (t / LOOP), 1.5);
 
           ctx.direction = dir; ctx.textAlign = rtl ? "right" : "left"; ctx.textBaseline = "middle";
           var tx = rtl ? (w - 34) : 34;
-          ctx.font = "italic 600 " + Math.max(20, Math.round(w * 0.044)) + "px " + fSerif;
-          ctx.fillStyle = "#161513";
+          ctx.font = "italic 600 " + Math.max(20, Math.round(w * 0.042)) + "px " + fSerif;
+          ctx.fillStyle = "#141413";
           ctx.fillText(st.line.text, tx, h * 0.50);
           var nx = st.list[(st.idx + 1) % st.list.length].text;
           ctx.font = "400 " + Math.max(13, Math.round(w * 0.022)) + "px " + fSerif;
-          ctx.fillStyle = "rgba(22, 21, 19, 0.44)";
-          ctx.fillText(nx, tx, h * 0.67);
+          ctx.fillStyle = "rgba(20, 20, 19, 0.40)";
+          ctx.fillText(nx, tx, h * 0.66);
         }
 
         if (notes.length) {
@@ -1072,7 +983,7 @@
           for (var ni = 0; ni < notes.length; ni++) {
             var q = notes[ni];
             ctx.save(); ctx.globalAlpha = Math.max(0, q.life);
-            ctx.font = "700 " + Math.round(q.sz) + "px " + fSans;
+            ctx.font = "600 " + Math.round(q.sz) + "px " + fSans;
             ctx.fillStyle = q.c; ctx.fillText(q.g, q.x, q.y);
             ctx.restore();
           }
@@ -1088,7 +999,7 @@
         if (adv) elapsed = (elapsed + dt * SPEEDS[speedIdx]) % LOOP;
         for (var i = notes.length - 1; i >= 0; i--) {
           var q = notes[i];
-          q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 88 * dt; q.life -= dt * 1.4;
+          q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 86 * dt; q.life -= dt * 1.4;
           if (q.life <= 0) notes.splice(i, 1);
         }
         render(elapsed);
@@ -1106,7 +1017,7 @@
         var r = canvas.getBoundingClientRect();
         spawnNotes(e.clientX - r.left, e.clientY - r.top);
       });
-      modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+      pills.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
       playBtn.addEventListener("click", function () { playing = !playing; ensure(); });
       rtlBtn.addEventListener("click", function () { rtl = !rtl; syncBtns(); render(elapsed); });
       speedBtn.addEventListener("click", function () { speedIdx = (speedIdx + 1) % SPEEDS.length; syncBtns(); });
