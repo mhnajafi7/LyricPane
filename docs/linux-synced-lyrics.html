@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Synced Lyrics on Linux (Ubuntu, Debian, Mint &amp; AppImage) — LyricPane</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <meta name="description" content="Free time-synced desktop lyrics for Linux (Ubuntu 22.04+, Debian 12+, Mint, and universal AppImage). No sign-in, offline .lrc priority, Wayland &amp; X11 support, and 0% idle CPU." />
+  <meta name="theme-color" content="#111112" />
+  <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/linux-synced-lyrics.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LyricPane" />
+  <meta property="og:title" content="Synced Lyrics on Linux — LyricPane" />
+  <meta property="og:description" content="Native .deb and universal .AppImage desktop lyrics player for Linux with offline .lrc priority, RTL support, and 0% idle CPU." />
+  <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/linux-synced-lyrics.html" />
+  <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Synced Lyrics on Linux — LyricPane" />
+  <meta name="twitter:description" content="Free synced lyrics for Ubuntu, Debian, Mint, and AppImage with no sign-in and 0% idle CPU." />
+  <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <style>
+    :root {
+      --bg: #111112; --surface: #18191B; --card: #1D1E20; --border: #2A2B2E;
+      --bone: #E6E2D8; --bone-muted: #A6A29A; --text: #ECEAE4; --muted: #8E9096; --green: #7FB38A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 52px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 650; font-size: 15.5px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--bone); }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bone-muted); margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
+    h2 { font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    strong { color: var(--text); font-weight: 550; }
+    ul, ol { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin: 18px 0 24px;
+    }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    code { background: #131416; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: var(--bone); }
+    pre {
+      background: #131416; border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 10px; color: var(--bone);
+      overflow-x: auto; margin: 10px 0 16px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: var(--bone); color: #18191A; }
+    .btn-secondary { background: var(--card); color: var(--bone); border: 1px solid var(--border); }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Synced Lyrics on Linux (Ubuntu, Debian, Mint & AppImage)",
+    "description": "How to install and run LyricPane for free time-synced desktop lyrics on Linux with offline .lrc priority and 0% idle CPU.",
+    "url": "https://mhnajafi7.github.io/LyricPane/linux-synced-lyrics.html",
+    "image": "https://mhnajafi7.github.io/LyricPane/assets/og.png",
+    "author": { "@type": "Person", "name": "mhnajafi7" }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="LyricPane Icon" />
+        <span>LyricPane</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./offline-lrc-lyrics.html">Offline .LRC Guide</a>
+        <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
+      </nav>
+    </header>
+
+    <div class="kicker">Linux Guide · x86_64 (amd64)</div>
+    <h1>Synced Lyrics on Linux—Without Browser Extensions or Account Logins</h1>
+    <p class="lead">
+      Most desktop lyrics visualizers skip Linux entirely. <strong>LyricPane Free</strong> ships native <code>.deb</code> and universal <code>.AppImage</code> builds for Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS, and modern Wayland/X11 desktops.
+    </p>
+
+    <div class="box">
+      <p style="margin-bottom: 10px;"><strong>What works out of the box on Linux:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Player agnostic:</strong> Syncs automatically with Spotify, Firefox, Chrome/Brave (YouTube &amp; YouTube Music), VLC, Rhythmbox, and local players—no browser extension or login required.</li>
+        <li><strong>Five visual modes:</strong> Normal, Stars, Big Words, Terminal, and Editorial with native Right-to-Left (RTL) and bidirectional support.</li>
+        <li><strong>System tray &amp; 0% idle CPU:</strong> Closing the window hides LyricPane to your system tray and stops the render loop completely.</li>
+        <li><strong>Privacy-first:</strong> No microphone, screen recording, or accessibility permissions, and no analytics.</li>
+      </ul>
+    </div>
+
+    <h2>1. Install on Ubuntu, Debian, Mint, or Pop!_OS (.deb)</h2>
+    <p>Download <code>lyricpane_1.0.0_amd64.deb</code> from Releases and install with <code>apt</code> so dependencies and color emoji fonts are resolved cleanly:</p>
+    <pre>sudo apt update &amp;&amp; sudo apt install -y ./lyricpane_1.0.0_amd64.deb</pre>
+    <p>Builds target Ubuntu 22.04's baseline libraries so the same package runs cleanly on Ubuntu 22.04, 24.04+, Debian 12+, and derivatives.</p>
+
+    <h2>2. Run on Any Distro (.AppImage)</h2>
+    <p>On Fedora, Arch, openSUSE, or portable setups, use the universal <code>x86_64</code> AppImage:</p>
+    <pre>chmod +x lyricpane_1.0.0_amd64.AppImage &amp;&amp; ./lyricpane_1.0.0_amd64.AppImage</pre>
+
+    <h2>3. NVIDIA + Wayland Display Note</h2>
+    <p>LyricPane detects common NVIDIA + Wayland graphics quirks automatically. If you ever encounter a blank window on a custom Wayland compositor, launch with:</p>
+    <pre>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</pre>
+
+    <h2>4. Offline .LRC Folder &amp; Fullscreen Shortcuts</h2>
+    <ul>
+      <li><strong>Offline lyrics folder:</strong> Place <code>Artist - Title.lrc</code> files in <code>~/.local/share/lyricpane/Lyrics/</code> for instant offline priority.</li>
+      <li><strong>Fullscreen Stage:</strong> Press <code>Ctrl + L</code> or <code>F11</code> to enter fullscreen, and <code>Esc</code> to exit (controls auto-hide after 3.5 seconds).</li>
+      <li><strong>Quick sync reset:</strong> If playback ever drifts after seeking, pause and resume once to snap back into sync.</li>
+    </ul>
+
+    <h2>5. Uninstall Anytime</h2>
+    <pre>sudo apt remove lyricpane</pre>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for Linux (v1.0.0) →</a>
+      <a class="btn btn-secondary" href="./#modes">Try Live Mode Preview</a>
+    </div>
+
+    <footer>
+      <div><a href="./">← Back to LyricPane Home</a></div>
+      <div><a href="./offline-lrc-lyrics.html">Offline .LRC Guide</a> · <a href="https://github.com/mhnajafi7/LyricPane/issues">Report an Issue</a></div>
+    </footer>
+  </div>
+</body>
+</html>
