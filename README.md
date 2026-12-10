@@ -4,7 +4,7 @@
 > **★ 100-Star Community Goal (Free v1.1.0):** Once **LyricPane** reaches **100 stars** on GitHub, **Floating Overlay** unlocks for everyone in the **Free edition** — [Star mhnajafi7/LyricPane](https://github.com/mhnajafi7/LyricPane).
 
 **Synced lyrics for whatever you're playing.**  
-Five full-screen styles for Spotify, Apple Music and YouTube. Free, no login. For macOS (Apple Silicon), Windows, Linux and Android, with local `.lrc` files and right-to-left lyrics.
+Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrome, Safari, Firefox, Brave), VLC and other local players. Free, no login. For macOS (Apple Silicon), Windows, Linux and Android, with local `.lrc` files and right-to-left lyrics.
 
 **LyricPane is closed source.** This repository holds the website, documentation and issue tracker, with downloads under Releases. It does not contain the app's source code.
 
