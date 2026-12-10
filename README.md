@@ -22,7 +22,7 @@ No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Lef
 
 Download the latest installer for your platform from **[Releases](https://github.com/mhnajafi7/LyricPane/releases)** (SHA-256 checksums are included in `SHA256SUMS.txt`):
 
-### macOS (Apple Silicon, macOS 13+)
+### macOS (Apple Silicon M1+ only, macOS 13+)
 1. Open `LyricPane-1.0.0-arm64.dmg` and drag **LyricPane.app** into **Applications**.
 2. Launch **LyricPane**, dismiss the first-run prompt, then go to **System Settings → Privacy & Security → Open Anyway**.
 3. Fallback via Terminal if needed:
@@ -39,21 +39,21 @@ sudo apt update && sudo apt install -y ./lyricpane_1.0.0_amd64.deb
 ```bash
 chmod +x lyricpane_1.0.0_amd64.AppImage && ./lyricpane_1.0.0_amd64.AppImage
 ```
-- **NVIDIA + Wayland note:** If the window renders blank, launch with `WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane`.
+- **NVIDIA + Wayland note:** If the window renders blank, launch with `WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane` (or `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./lyricpane_1.0.0_amd64.AppImage` for AppImage).
 
 ### Windows 10 / 11 (`x64`)
 1. Run `LyricPane_1.0.0_x64-setup.exe` (per-user install under `%LOCALAPPDATA%`, no admin rights required).
 2. If Windows SmartScreen appears on the unsigned binary, click **More info → Run anyway**.
-3. Closing the main window minimizes LyricPane to the system tray at 0% CPU.
+3. Closing the main window minimizes LyricPane to the system tray at near-zero idle CPU.
 
 ### Android (8.0+, `arm64-v8a`)
 1. Download and install `LyricPane-free-android.apk` (allow installing unknown apps if prompted).
-2. Complete the quick one-time setup prompt on first launch so LyricPane can detect active playback.
+2. Complete the quick one-time setup prompt on first launch so LyricPane can detect active playback. On Android 13+, if the setting is restricted, open **App info → ⋮ → Allow restricted settings**, then try again.
 
 ## Privacy — What Leaves Your Device
-- **Never sent:** No microphone or system audio, no music account credentials, no analytics, and no listening history.
+- **Never sent:** No microphone or system audio, no music account credentials, and no analytics. LyricPane doesn't build or upload a listening history.
 - **Minimal access:** On desktop, LyricPane requires no microphone, screen recording, or accessibility permissions.
-- **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed is basic track metadata (title, artist, album, and duration) used to fetch synced lyrics and cover artwork.
+- **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed is basic track metadata (title, artist, album, and duration) used online to fetch synced lyrics and cover artwork.
 - **Update checks:** Lightweight periodic check for the latest release number only—updates are always downloaded manually.
 
 ## Offline `.lrc` Lyrics, Sync Tip & Shortcuts
@@ -78,6 +78,6 @@ Place custom `Artist - Title.lrc` files in your platform's lyrics directory for 
 ## LyricPane Pro (Coming Soon)
 Built for studio setups and power users:
 - **Deep Customization:** Custom RTL/LTR fonts, color accents, backdrop blur, scale, and motion tuning.
-- **Quick Overlay:** Transparent, click-through lyrics floating over your active apps via global hotkey.
+- **Additional Visual Modes:** Extended set of ambient and kinetic lyric stages beyond the five Free modes.
 - **Target Display Selection:** Route the fullscreen stage independently to any external or secondary monitor.
 - **Power-User Controls:** Custom global shortcuts, fine-grained timing presets, and extended studio tools.

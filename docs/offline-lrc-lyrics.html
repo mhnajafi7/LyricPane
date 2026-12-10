@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8f7f2; --surface: #fffefa; --card: #e8ede3; --border: #dedfd5;
@@ -47,9 +47,9 @@
       font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--bone-muted); margin-bottom: 12px;
     }
-    h1 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    h1 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
     .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
-    h2 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    h2 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
     p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
     strong { color: var(--text); font-weight: 550; }
     ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
@@ -100,7 +100,7 @@
   <div class="wrap">
     <header>
       <a class="brand" href="./">
-        <img src="assets/AppIcon.png" alt="LyricPane Icon" />
+        <img src="assets/AppIcon.png" alt="" />
         <span>LyricPane</span>
       </a>
       <nav>
@@ -149,7 +149,7 @@
     <ul>
       <li><strong>Standard &amp; extended timestamps:</strong> Supports both <code>[mm:ss.xx]</code> and <code>[mm:ss:xx]</code> lines.</li>
       <li><strong>Per-track timing tag:</strong> Honors <code>[offset:±ms]</code> headers alongside LyricPane's built-in Bluetooth/DAC latency compensation.</li>
-      <li><strong>Right-to-Left (RTL) &amp; bilingual lines:</strong> Automatically detects RTL scripts and corrects mixed bidirectional line ordering across all 5 visual modes.</li>
+      <li><strong>Right-to-Left (RTL) &amp; mixed bidirectional lines:</strong> Automatically detects RTL scripts and corrects mixed bidirectional line ordering across all 5 visual modes.</li>
       <li><strong>Works with any player:</strong> Your local <code>.lrc</code> file matches regardless of whether the track plays in Spotify, Apple Music, VLC, or a web browser.</li>
     </ul>
 
