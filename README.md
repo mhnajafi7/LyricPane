@@ -11,6 +11,23 @@ No sign-in. Bring your own `.lrc` files or sync online, with native Right-to-Lef
 📝 **Changelog:** https://github.com/mhnajafi7/LyricPane/blob/main/CHANGELOG.md  
 💬 **Feedback & Bug Reports:** https://github.com/mhnajafi7/LyricPane/issues
 
+
+<!-- PREVIEW_GALLERY_START -->
+<p align="center">
+  <img src="docs/assets/media/studio.jpg" alt="LyricPane Studio window on macOS" width="880" />
+</p>
+
+### Visual Modes
+
+| Normal | Stars | Big Words |
+| :---: | :---: | :---: |
+| ![Normal mode](docs/assets/media/mode-normal.jpg) | ![Stars mode](docs/assets/media/mode-stars.jpg) | ![Big Words mode](docs/assets/media/mode-big.jpg) |
+
+| Terminal | Editorial |
+| :---: | :---: |
+| ![Terminal mode](docs/assets/media/mode-terminal.jpg) | ![Editorial mode](docs/assets/media/mode-editorial.jpg) |
+<!-- PREVIEW_GALLERY_END -->
+
 ## Visual Modes (Free Edition v1.0)
 - **Normal** — Full-bleed artwork, glass scrubber, and 3-row spring-animated lyrics tuned for LTR and RTL scripts.
 - **Stars** — Deterministic starfield paths with glowing Bézier arcs linking each sung word and subtle contextual emojis.
