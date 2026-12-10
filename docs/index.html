@@ -441,7 +441,7 @@
         <ol start="2">
           <li><strong>Universal AppImage:</strong></li>
         </ol>
-        <pre>chmod +x LyricPane_1.0.0_amd64.AppImage &amp;&amp; ./LyricPane_1.0.0_amd64.AppImage</pre>
+        <pre>chmod +x lyricpane_1.0.0_amd64.AppImage &amp;&amp; ./lyricpane_1.0.0_amd64.AppImage</pre>
         <ol start="3">
           <li><strong>NVIDIA + Wayland:</strong> If the window renders blank, launch with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane</code>.</li>
         </ol>
@@ -458,7 +458,7 @@
         </div>
         <div class="meta">Windows 10 / 11 (x64) · Per-User NSIS Installer</div>
         <ol>
-          <li>Run <code>LyricPane-1.0.0-x64-setup.exe</code> (installs under <code>%LOCALAPPDATA%</code> without admin rights).</li>
+          <li>Run <code>LyricPane_1.0.0_x64-setup.exe</code> (installs under <code>%LOCALAPPDATA%</code> without admin rights).</li>
           <li><strong>SmartScreen prompt:</strong> Click <strong>More info → Run anyway</strong> on the unsigned binary notice.</li>
           <li>Closing the window minimizes LyricPane to the system tray at 0% CPU. You can verify downloads against <code>SHA256SUMS.txt</code> on <a class="inline-link" href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>.</li>
         </ol>
@@ -494,7 +494,7 @@
       </div>
       <div class="privacy-col">
         <h4>Local-First Lyrics Lookup</h4>
-        <p>Matching local <code>.lrc</code> files are always checked first. Only when needed are the <strong>track title and artist</strong> used to fetch synced lyrics and cover artwork—never audio or personal data.</p>
+        <p>Matching local <code>.lrc</code> files are always checked first. Only when needed is <strong>basic track metadata (title, artist, album, and duration)</strong> used to fetch synced lyrics and cover artwork—never audio or personal data.</p>
       </div>
       <div class="privacy-col">
         <h4>Minimal Access &amp; Updates</h4>
@@ -514,11 +514,11 @@
           </li>
           <li>
             <span>Linux (XDG Data)</span>
-            <code>~/.local/share/lyricpane/lyrics/</code>
+            <code>~/.local/share/lyricpane/Lyrics/</code>
           </li>
           <li>
             <span>Windows</span>
-            <code>%APPDATA%\LyricPane\lyrics\</code>
+            <code>%LOCALAPPDATA%\LyricPane\Lyrics\</code>
           </li>
           <li>Drop any <code>Artist - Title.lrc</code> file into this folder for instant offline priority without touching the network.</li>
         </ul>

@@ -34,12 +34,12 @@ sudo apt update && sudo apt install -y ./lyricpane_1.0.0_amd64.deb
 ```
 - **Universal `.AppImage`:**
 ```bash
-chmod +x LyricPane_1.0.0_amd64.AppImage && ./LyricPane_1.0.0_amd64.AppImage
+chmod +x lyricpane_1.0.0_amd64.AppImage && ./lyricpane_1.0.0_amd64.AppImage
 ```
 - **NVIDIA + Wayland note:** If the window renders blank, launch with `WEBKIT_DISABLE_DMABUF_RENDERER=1 lyricpane`.
 
 ### Windows 10 / 11 (`x64`)
-1. Run `LyricPane-1.0.0-x64-setup.exe` (per-user install under `%LOCALAPPDATA%`, no admin rights required).
+1. Run `LyricPane_1.0.0_x64-setup.exe` (per-user install under `%LOCALAPPDATA%`, no admin rights required).
 2. If Windows SmartScreen appears on the unsigned binary, click **More info → Run anyway**.
 3. Closing the main window minimizes LyricPane to the system tray at 0% CPU.
 
@@ -50,15 +50,15 @@ chmod +x LyricPane_1.0.0_amd64.AppImage && ./LyricPane_1.0.0_amd64.AppImage
 ## Privacy — What Leaves Your Device
 - **Never sent:** No microphone or system audio, no music account credentials, no analytics, and no listening history.
 - **Minimal access:** On desktop, LyricPane requires no microphone, screen recording, or accessibility permissions.
-- **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed are the track title and artist used to fetch synced lyrics and cover artwork.
+- **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed is basic track metadata (title, artist, album, and duration) used to fetch synced lyrics and cover artwork.
 - **Update checks:** Lightweight periodic check for the latest release number only—updates are always downloaded manually.
 
 ## Offline `.lrc` Lyrics, Sync Tip & Shortcuts
 
 Place custom `Artist - Title.lrc` files in your platform's lyrics directory for instant offline priority:
 - **macOS:** `~/Library/Application Support/LyricPane/Lyrics/`
-- **Linux:** `~/.local/share/lyricpane/lyrics/`
-- **Windows:** `%APPDATA%\LyricPane\lyrics\`
+- **Linux:** `~/.local/share/lyricpane/Lyrics/`
+- **Windows:** `%LOCALAPPDATA%\LyricPane\Lyrics\`
 
 **Quick Sync Tip:** If a track is playing and the lyrics appear out of sync, simply **pause and resume playback once** to snap LyricPane right back into sync.
 
