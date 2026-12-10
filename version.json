@@ -1,6 +1,12 @@
 {
   "latestVersion": "1.0.0",
   "downloadURL": "https://github.com/mhnajafi7/LyricPane/releases/latest",
-  "releaseNotes": "Initial public release of LyricPane (v1.0.0) for macOS, Linux, Windows, and Android.",
-  "announcement": null
+  "releaseNotes": "Initial v1.0.0 release for macOS, Linux, and Windows.",
+  "announcement": {
+    "id": "overlay-100-stars",
+    "title": "Unlock Floating Overlay at 100 Stars",
+    "message": "Once LyricPane reaches 100 stars on GitHub, Floating Overlay will unlock for everyone in the Free edition (v1.1.0).",
+    "actionTitle": "Star on GitHub",
+    "url": "https://github.com/mhnajafi7/LyricPane"
+  }
 }
