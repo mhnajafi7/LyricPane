@@ -46,12 +46,12 @@ Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrom
 
 ## Download v1.0.0
 
-| Platform | Direct download |
+| Platform | Download |
 | :-- | :-- |
-| **macOS** (Apple Silicon, macOS 13+) | [LyricPane-1.0.0-arm64.dmg](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane-1.0.0-arm64.dmg) |
-| **Windows** 10 / 11 (x64) | [LyricPane_1.0.0_x64-setup.exe](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane_1.0.0_x64-setup.exe) |
-| **Linux** (Debian / Ubuntu) | [lyricpane_1.0.0_amd64.deb](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.deb) |
-| **Linux** (any distro) | [lyricpane_1.0.0_amd64.AppImage](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.AppImage) |
+| **macOS** | [![Download LyricPane for macOS](docs/assets/btn-macos.svg)](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane-1.0.0-arm64.dmg) |
+| **Windows** | [![Download LyricPane for Windows](docs/assets/btn-windows.svg)](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane_1.0.0_x64-setup.exe) |
+| **Linux** (Debian / Ubuntu) | [![Download LyricPane for Linux (.deb)](docs/assets/btn-linux-deb.svg)](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.deb) |
+| **Linux** (any distro) | [![Download LyricPane for Linux (.AppImage)](docs/assets/btn-linux-appimage.svg)](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.AppImage) |
 
 Checksums: [SHA256SUMS.txt](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/SHA256SUMS.txt) · All versions: [Releases](https://github.com/mhnajafi7/LyricPane/releases)
 
