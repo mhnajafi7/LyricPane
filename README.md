@@ -1,5 +1,17 @@
 # LyricPane
 
+<!-- STAR_BANNER_START -->
+<p align="center">
+  <a href="https://github.com/mhnajafi7/LyricPane">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/star-banner-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/star-banner-light.svg">
+      <img alt="If you like LyricPane, a star on GitHub helps others find it." src="docs/assets/star-banner-light.svg" width="820">
+    </picture>
+  </a>
+</p>
+<!-- STAR_BANNER_END -->
+
 **Synced lyrics for whatever you're playing.**  
 Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrome, Safari, Firefox, Brave), VLC and other local players. Free, no login. For macOS (Apple Silicon), Windows and Linux, with local `.lrc` files and right-to-left lyrics.
 
@@ -89,7 +101,3 @@ Built for studio setups and power users:
 - **Mode Customization:** Tune each mode with custom LTR/RTL fonts, color accents, text scale, backdrop blur, timing offset, and motion speed.
 - **Target Display Selection:** Route the fullscreen stage independently to any external, secondary, or TV display.
 - **Lyrics Translation:** Live translated lines displayed alongside the original synced lyrics.
-
----
-
-If you like LyricPane, [a star on GitHub](https://github.com/mhnajafi7/LyricPane) helps others find it.
