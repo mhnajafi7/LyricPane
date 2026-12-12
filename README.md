@@ -44,9 +44,18 @@ Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrom
 - **Terminal** — Retro CRT scanline console with live typewriter output and bidirectional text support.
 - **Editorial** — Duotone cover plate with gentle spring camera drift and magazine serif typography.
 
-## Installation & First-Run Notes
+## Download v1.0.0
 
-Download the latest installer for your platform from **[Releases](https://github.com/mhnajafi7/LyricPane/releases)** (SHA-256 checksums are included in `SHA256SUMS.txt`):
+| Platform | Direct download |
+| :-- | :-- |
+| **macOS** (Apple Silicon, macOS 13+) | [LyricPane-1.0.0-arm64.dmg](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane-1.0.0-arm64.dmg) |
+| **Windows** 10 / 11 (x64) | [LyricPane_1.0.0_x64-setup.exe](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/LyricPane_1.0.0_x64-setup.exe) |
+| **Linux** (Debian / Ubuntu) | [lyricpane_1.0.0_amd64.deb](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.deb) |
+| **Linux** (any distro) | [lyricpane_1.0.0_amd64.AppImage](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/lyricpane_1.0.0_amd64.AppImage) |
+
+Checksums: [SHA256SUMS.txt](https://github.com/mhnajafi7/LyricPane/releases/download/v1.0.0/SHA256SUMS.txt) · All versions: [Releases](https://github.com/mhnajafi7/LyricPane/releases)
+
+## Installation & First-Run Notes
 
 ### macOS (Apple Silicon M1+ only, macOS 13+)
 1. Open `LyricPane-1.0.0-arm64.dmg` and drag **LyricPane.app** into **Applications**.
