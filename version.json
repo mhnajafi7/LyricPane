@@ -3,10 +3,10 @@
   "downloadURL": "https://github.com/mhnajafi7/LyricPane/releases/latest",
   "releaseNotes": "Initial v1.0.0 release.",
   "announcement": {
-    "id": "star-request",
-    "title": "Enjoying LyricPane?",
-    "message": "If you like LyricPane, a star on GitHub helps others find it.",
-    "actionTitle": "Star on GitHub",
-    "url": "https://github.com/mhnajafi7/LyricPane"
+    "id": "release-1-0-0",
+    "title": "LyricPane 1.0.0 is out",
+    "message": "The public release is available. Please download it from GitHub Releases and install it over your test build.",
+    "actionTitle": "Download",
+    "url": "https://github.com/mhnajafi7/LyricPane/releases/latest"
   }
 }
