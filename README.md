@@ -4,7 +4,7 @@
 > **★ 100-Star Community Goal (Free v1.1.0):** Once **LyricPane** reaches **100 stars** on GitHub, **Floating Overlay** unlocks for everyone in the **Free edition** — [Star mhnajafi7/LyricPane](https://github.com/mhnajafi7/LyricPane).
 
 **Synced lyrics for whatever you're playing.**  
-Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrome, Safari, Firefox, Brave), VLC and other local players. Free, no login. For macOS (Apple Silicon), Windows, Linux and Android, with local `.lrc` files and right-to-left lyrics.
+Five full-screen styles for Spotify, Apple Music, YouTube & YouTube Music (Chrome, Safari, Firefox, Brave), VLC and other local players. Free, no login. For macOS (Apple Silicon), Windows and Linux, with local `.lrc` files and right-to-left lyrics.
 
 **LyricPane is closed source.** This repository holds the website, documentation and issue tracker, with downloads under Releases. It does not contain the app's source code.
 
@@ -64,13 +64,9 @@ chmod +x lyricpane_1.0.0_amd64.AppImage && ./lyricpane_1.0.0_amd64.AppImage
 2. If Windows SmartScreen appears on the unsigned binary, click **More info → Run anyway**.
 3. Closing the main window minimizes LyricPane to the system tray at near-zero idle CPU.
 
-### Android (8.0+, `arm64-v8a`)
-1. Download and install `LyricPane-free-android.apk` (allow installing unknown apps if prompted).
-2. Complete the quick one-time setup prompt on first launch so LyricPane can detect active playback. On Android 13+, if the setting is restricted, open **App info → ⋮ → Allow restricted settings**, then try again.
-
 ## Privacy — What Leaves Your Device
 - **Never sent:** No microphone or system audio, no music account credentials, and no analytics. LyricPane doesn't build or upload a listening history.
-- **Minimal access:** On desktop, LyricPane requires no microphone, screen recording, or accessibility permissions.
+- **Minimal access:** LyricPane requires no microphone, screen recording, or accessibility permissions.
 - **Local-first lookup:** Matching local `.lrc` files are always used first. Only when needed is basic track metadata (title, artist, album, and duration) used online to fetch synced lyrics and cover artwork.
 - **Update checks:** Lightweight periodic check for the latest release number only—updates are always downloaded manually.
 
@@ -91,7 +87,6 @@ Place custom `Artist - Title.lrc` files in your platform's lyrics directory for 
 - **macOS:** Quit LyricPane and move `LyricPane.app` from Applications to the Trash.
 - **Linux:** Run `sudo apt remove lyricpane` (or delete the `.AppImage` file).
 - **Windows:** Uninstall via **Settings → Apps → Installed apps → LyricPane**.
-- **Android:** Uninstall normally from your launcher or App Info.
 
 ## LyricPane Pro (Coming Soon)
 Built for studio setups and power users:
