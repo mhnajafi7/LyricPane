@@ -95,7 +95,6 @@ Place custom `Artist - Title.lrc` files in your platform's lyrics directory for 
 
 ## LyricPane Pro (Coming Soon)
 Built for studio setups and power users:
-- **Deep Customization:** Custom RTL/LTR fonts, color accents, backdrop blur, scale, and motion tuning.
-- **Additional Visual Modes:** Extended set of ambient and kinetic lyric stages beyond the five Free modes.
-- **Target Display Selection:** Route the fullscreen stage independently to any external or secondary monitor.
-- **Power-User Controls:** Custom global shortcuts, fine-grained timing presets, and extended studio tools.
+- **Mode Customization:** Tune each mode with custom LTR/RTL fonts, color accents, text scale, backdrop blur, timing offset, and motion speed.
+- **Target Display Selection:** Route the fullscreen stage independently to any external, secondary, or TV display.
+- **Lyrics Translation:** Live translated lines displayed alongside the original synced lyrics.
