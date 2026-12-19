@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Cross-Platform Desktop Lyrics Alternatives — LyricPane</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <meta name="description" content="Compare LyricPane with LyricsX, MiniLyrics, Sunamu, OSD Lyrics, VoxelVerse, and Wallpaper Engine. Free synced lyrics for macOS, Linux, and Windows." />
+  <meta name="theme-color" content="#f8f7f2" />
+  <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/alternatives.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LyricPane" />
+  <meta property="og:title" content="Free Cross-Platform Desktop Lyrics Alternatives — LyricPane" />
+  <meta property="og:description" content="A free, lightweight desktop lyrics companion for macOS, Linux, and Windows—with 5 fullscreen modes, offline .lrc priority, and native RTL support." />
+  <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/alternatives.html" />
+  <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Cross-Platform Desktop Lyrics Alternatives — LyricPane" />
+  <meta name="twitter:description" content="Free desktop lyrics alternative across macOS, Linux, and Windows with no login and near-zero idle CPU." />
+  <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f2; --surface: #fffefa; --card: #e8ede3; --border: #dedfd5;
+      --bone: #242722; --bone-muted: #355b43; --text: #242722; --muted: #63685e; --green: #355b43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 52px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 650; font-size: 15.5px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--bone); }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bone-muted); margin-bottom: 12px;
+    }
+    h1 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
+    h2 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    strong { color: var(--text); font-weight: 550; }
+    ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin: 18px 0 24px;
+    }
+    .table-wrap { overflow-x: auto; margin: 18px 0 28px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { background: var(--card); color: var(--bone); font-weight: 700; }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #efefe8; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #18181B; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: #355b43; color: #fffefa; }
+    .btn-secondary { background: #fffefa; color: #242722; border: 1px solid #dedfd5; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Free Cross-Platform Desktop Lyrics Alternatives",
+    "description": "How LyricPane compares with LyricsX, MiniLyrics, Sunamu, OSD Lyrics, VoxelVerse, Wallpaper Engine, and built-in streaming lyrics on macOS, Linux, and Windows.",
+    "url": "https://mhnajafi7.github.io/LyricPane/alternatives.html",
+    "image": "https://mhnajafi7.github.io/LyricPane/assets/og.png",
+    "author": { "@type": "Person", "name": "mhnajafi7" }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="" />
+        <span>LyricPane</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./desk-setup-lyrics.html">Desk Setup</a>
+        <a href="./offline-lrc-lyrics.html">Offline .LRC</a>
+        <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
+      </nav>
+    </header>
+
+    <div class="kicker">Comparison · macOS, Linux &amp; Windows</div>
+    <h1>A Lightweight, Free Desktop Lyrics Companion Across macOS, Linux &amp; Windows</h1>
+    <p class="lead">
+      Many desktop lyrics apps are locked to one operating system, require paid licenses, rely on heavy background rendering, or are no longer maintained. <strong>LyricPane Free v1.0.0</strong> brings five full-screen visual modes to macOS, Linux, and Windows with no account login and offline <code>.lrc</code> priority.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Platforms</th>
+            <th>Price</th>
+            <th>Key Difference with LyricPane</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LyricPane Free</strong></td>
+            <td>macOS, Linux, Windows</td>
+            <td>Free</td>
+            <td>5 full-screen modes, offline <code>.lrc</code> first, native RTL, Bluetooth/DAC sync, near-zero idle CPU.</td>
+          </tr>
+          <tr>
+            <td><strong>LyricsX</strong></td>
+            <td>macOS only</td>
+            <td>Free</td>
+            <td>Legacy macOS tool; LyricPane adds modern Apple Silicon (~2.6 MB DMG), 5 full-screen stages, plus Linux &amp; Windows.</td>
+          </tr>
+          <tr>
+            <td><strong>Sunamu &amp; OSD Lyrics</strong></td>
+            <td>Linux</td>
+            <td>Free</td>
+            <td>Older or archived Linux projects; LyricPane ships active <code>.deb</code> &amp; <code>.AppImage</code> builds with Wayland &amp; X11 support.</td>
+          </tr>
+          <tr>
+            <td><strong>MiniLyrics</strong></td>
+            <td>Windows (legacy)</td>
+            <td>Legacy</td>
+            <td>Outdated desktop plugin workflow; LyricPane works out of the box with modern browsers, Spotify, Apple Music, and VLC.</td>
+          </tr>
+          <tr>
+            <td><strong>VoxelVerse</strong></td>
+            <td>macOS, Windows</td>
+            <td>Paid</td>
+            <td>Paid license without Linux; LyricPane Free covers macOS, Linux, and Windows with offline <code>.lrc</code> and RTL.</td>
+          </tr>
+          <tr>
+            <td><strong>Wallpaper Engine</strong></td>
+            <td>Windows</td>
+            <td>Paid</td>
+            <td>General wallpaper engine that can tax CPU/GPU; LyricPane is purpose-built for lyrics and sleeps at near-zero idle CPU.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Why Switch From Built-In Streaming Lyrics?</h2>
+    <ul>
+      <li><strong>Keep your playlists visible:</strong> Going fullscreen inside Spotify or Apple Music hides your library. LyricPane runs in its own window so you can dedicate a second monitor to lyrics while browsing music on your primary screen.</li>
+      <li><strong>Browser playback without extensions:</strong> Enjoy synced lyrics for YouTube and YouTube Music in Chrome, Safari, Firefox, or Brave without installing browser extensions or signing into another account.</li>
+      <li><strong>Bluetooth &amp; local library support:</strong> Built-in streaming views rarely compensate for Bluetooth/DAC latency or read your local <code>.lrc</code> files alongside VLC and FLAC players.</li>
+    </ul>
+
+    <div class="box">
+      <p style="margin-bottom: 0;"><strong>Transparency note:</strong> LyricPane Free v1.0.0 is free, closed-source desktop software. No microphone, screen recording, or accessibility permissions are required, and every release includes <code>SHA256SUMS.txt</code> checksums on GitHub Releases.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download LyricPane Free (v1.0.0) →</a>
+      <a class="btn btn-secondary" href="./desk-setup-lyrics.html">Second Monitor Guide</a>
+    </div>
+
+    <footer>
+      <div><a href="./">← Back to LyricPane Home</a></div>
+      <div><a href="./macos-synced-lyrics.html">macOS</a> · <a href="./linux-synced-lyrics.html">Linux</a> · <a href="./windows-synced-lyrics.html">Windows</a> · <a href="https://github.com/mhnajafi7/LyricPane/issues">Report an Issue</a></div>
+    </footer>
+  </div>
+</body>
+</html>

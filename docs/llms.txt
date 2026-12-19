@@ -17,6 +17,8 @@ LyricPane (v1.0.0 Free Edition) is free, closed-source desktop software built by
 - [Offline .LRC Lyrics Guide](https://mhnajafi7.github.io/LyricPane/offline-lrc-lyrics.html): Exact offline `.lrc` folder paths for macOS, Linux, and Windows, `Artist - Title.lrc` naming, `[offset:±ms]` header support, and local-first lookup.
 - [Bluetooth & DAC Lyrics Sync Guide](https://mhnajafi7.github.io/LyricPane/bluetooth-lyrics-sync.html): Fixing lyrics out of sync on Bluetooth headphones and external DACs with automatic output latency detection, `-50 ms / +50 ms` manual nudge, and `[offset:±ms]`.
 - [Right-to-Left (RTL) & Bidirectional Lyrics](https://mhnajafi7.github.io/LyricPane/rtl-synced-lyrics.html): Native per-line reading order, connected letter shaping, and mixed bidirectional handling across all five visual modes.
+- [Desktop Lyrics Alternatives](https://mhnajafi7.github.io/LyricPane/alternatives.html): Honest comparison with LyricsX, MiniLyrics, Sunamu, OSD Lyrics, VoxelVerse, Wallpaper Engine, and built-in streaming lyrics.
+- [Second Monitor & Desk Setup Guide](https://mhnajafi7.github.io/LyricPane/desk-setup-lyrics.html): Turning a secondary or vertical monitor into a calm fullscreen lyrics stage using all five visual modes and auto-hiding HUD controls.
 
 ## Optional
 

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Second Monitor &amp; Minimal Desk Setup Lyrics Display — LyricPane</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <meta name="description" content="Turn your second or vertical monitor into a calm fullscreen synced lyrics display. Five visual modes, auto-hiding HUD, and near-zero idle CPU." />
+  <meta name="theme-color" content="#f8f7f2" />
+  <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/desk-setup-lyrics.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LyricPane" />
+  <meta property="og:title" content="Second Monitor &amp; Minimal Desk Setup Lyrics Display — LyricPane" />
+  <meta property="og:description" content="Five calm, distraction-free full-screen lyrics modes for secondary monitors, vertical displays, and living-room TVs on macOS, Linux, and Windows." />
+  <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/desk-setup-lyrics.html" />
+  <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Second Monitor &amp; Minimal Desk Setup Lyrics Display — LyricPane" />
+  <meta name="twitter:description" content="Turn any secondary or vertical monitor into a minimal synced lyrics stage with 5 visual modes." />
+  <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f2; --surface: #fffefa; --card: #e8ede3; --border: #dedfd5;
+      --bone: #242722; --bone-muted: #355b43; --text: #242722; --muted: #63685e; --green: #355b43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 52px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 650; font-size: 15.5px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--bone); }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bone-muted); margin-bottom: 12px;
+    }
+    h1 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
+    h2 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    strong { color: var(--text); font-weight: 550; }
+    ul { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin: 18px 0 24px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #efefe8; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #18181B; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: #355b43; color: #fffefa; }
+    .btn-secondary { background: #fffefa; color: #242722; border: 1px solid #dedfd5; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Turn Your Second or Vertical Monitor Into a Calm Lyrics Stage",
+    "description": "How to use LyricPane's five full-screen visual modes on a second monitor, vertical display, or TV without distracting UI chrome or high CPU usage.",
+    "url": "https://mhnajafi7.github.io/LyricPane/desk-setup-lyrics.html",
+    "image": "https://mhnajafi7.github.io/LyricPane/assets/og.png",
+    "author": { "@type": "Person", "name": "mhnajafi7" }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="" />
+        <span>LyricPane</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./alternatives.html">Alternatives</a>
+        <a href="./bluetooth-lyrics-sync.html">Bluetooth Sync</a>
+        <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
+      </nav>
+    </header>
+
+    <div class="kicker">Desk Setup &amp; Aesthetics · 5 Visual Modes</div>
+    <h1>Turn Your Second or Vertical Monitor Into a Calm Lyrics Stage</h1>
+    <p class="lead">
+      Give your spare monitor, docked laptop display, or living-room TV a dedicated, distraction-free lyrics stage. Move <strong>LyricPane</strong> to any screen, press <code>⌘L</code> (macOS) or <code>Ctrl + L</code> / <code>F11</code> (Linux &amp; Windows), and let the controls fade away automatically after 3.5 seconds.
+    </p>
+
+    <div class="box">
+      <p style="margin-bottom: 10px;"><strong>Pick the mood that fits your desk:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Normal:</strong> Smooth three-line karaoke glide over full-bleed artwork—ideal for everyday listening and gatherings.</li>
+        <li><strong>Stars:</strong> Word-by-word constellation arcs drifting quietly across a blurred canvas for late-night study sessions.</li>
+        <li><strong>Big Words:</strong> Bold, high-contrast kinetic typography built for across-the-room readability on TVs and vertical displays.</li>
+        <li><strong>Terminal:</strong> Retro CRT console with monospace typewriter output and subtle scanlines—made for coding setups.</li>
+        <li><strong>Editorial:</strong> Duotone magazine poster with refined serif typography and gentle camera motion.</li>
+      </ul>
+    </div>
+
+    <h2>1. Works Alongside Your Browser &amp; Music Apps</h2>
+    <p>Keep Spotify, Apple Music, YouTube Music in Chrome/Safari/Firefox/Brave, or VLC on your main screen while LyricPane follows playback automatically—no browser extension and no account sign-in.</p>
+
+    <h2>2. Quiet in the Background</h2>
+    <p>When you pause playback or minimize LyricPane to the system tray, rendering stops so your laptop battery, coding builds, and games stay unaffected.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download LyricPane Free (v1.0.0) →</a>
+      <a class="btn btn-secondary" href="./#modes">Preview All 5 Modes</a>
+    </div>
+
+    <footer>
+      <div><a href="./">← Back to LyricPane Home</a></div>
+      <div><a href="./alternatives.html">Alternatives</a> · <a href="./rtl-synced-lyrics.html">RTL Guide</a> · <a href="https://github.com/mhnajafi7/LyricPane/issues">Report an Issue</a></div>
+    </footer>
+  </div>
+</body>
+</html>
