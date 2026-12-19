@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Synced Lyrics for macOS (Apple Silicon) — LyricPane</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <meta name="description" content="Free synced lyrics for Apple Silicon Macs (macOS 13+, ~2.6 MB DMG). Five full-screen modes, offline .lrc priority, no login, and no mic permissions." />
+  <meta name="theme-color" content="#f8f7f2" />
+  <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/macos-synced-lyrics.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LyricPane" />
+  <meta property="og:title" content="Free Synced Lyrics for macOS (Apple Silicon) — LyricPane" />
+  <meta property="og:description" content="Lightweight ~2.6 MB DMG synced lyrics player for Apple Silicon Macs with 5 full-screen modes, offline .lrc priority, and no sensitive permissions." />
+  <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/macos-synced-lyrics.html" />
+  <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Synced Lyrics for macOS (Apple Silicon) — LyricPane" />
+  <meta name="twitter:description" content="Free ~2.6 MB synced lyrics app for macOS 13+ Apple Silicon with 5 visual modes and offline .lrc support." />
+  <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f2; --surface: #fffefa; --card: #e8ede3; --border: #dedfd5;
+      --bone: #242722; --bone-muted: #355b43; --text: #242722; --muted: #63685e; --green: #355b43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 52px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 650; font-size: 15.5px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--bone); }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bone-muted); margin-bottom: 12px;
+    }
+    h1 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
+    h2 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    strong { color: var(--text); font-weight: 550; }
+    ul, ol { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin: 18px 0 24px;
+    }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    code { background: #efefe8; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #18181B; }
+    pre {
+      background: #222523; border: 1px solid rgba(24,24,27,0.12);
+      padding: 12px 14px; border-radius: 12px; color: #FCFCFB;
+      overflow-x: auto; margin: 10px 0 16px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: #355b43; color: #fffefa; }
+    .btn-secondary { background: #fffefa; color: #242722; border: 1px solid #dedfd5; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Free Synced Lyrics for macOS (Apple Silicon)",
+    "description": "How to install and run LyricPane on Apple Silicon Macs (macOS 13+) for lightweight full-screen synced lyrics with offline .lrc priority and no sensitive permissions.",
+    "url": "https://mhnajafi7.github.io/LyricPane/macos-synced-lyrics.html",
+    "image": "https://mhnajafi7.github.io/LyricPane/assets/og.png",
+    "author": { "@type": "Person", "name": "mhnajafi7" }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="" />
+        <span>LyricPane</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./offline-lrc-lyrics.html">Offline .LRC</a>
+        <a href="./bluetooth-lyrics-sync.html">Bluetooth Sync</a>
+        <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
+      </nav>
+    </header>
+
+    <div class="kicker">macOS Guide · Apple Silicon (M1–M4) · macOS 13+</div>
+    <h1>Lightweight Synced Lyrics for macOS—Without Login or Sensitive Permissions</h1>
+    <p class="lead">
+      <strong>LyricPane Free v1.0.0</strong> is a ~2.6 MB native macOS download for Apple Silicon Macs that displays five full-screen synced lyrics styles for Apple Music, Spotify, browsers, and VLC—without microphone, screen recording, or accessibility permissions.
+    </p>
+
+    <div class="box">
+      <p style="margin-bottom: 10px;"><strong>Highlights on macOS:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Compact &amp; battery-friendly:</strong> ~2.6 MB DMG for Apple Silicon (M1 or later, macOS 13+). Intel Macs are not supported in v1.0.0.</li>
+        <li><strong>Works with your players:</strong> Syncs with Apple Music, Spotify, Safari, Chrome, Firefox, Brave (YouTube &amp; YouTube Music), and VLC—no sign-in or browser extension.</li>
+        <li><strong>Five visual modes:</strong> Normal, Stars, Big Words, Terminal, and Editorial with native Right-to-Left (RTL) and bidirectional support.</li>
+        <li><strong>Privacy-first:</strong> Local <code>.lrc</code> files take priority; no audio is captured, and no analytics or listening history are collected.</li>
+      </ul>
+    </div>
+
+    <h2>1. Download, Verify &amp; Install</h2>
+    <ol>
+      <li>Download <code>LyricPane-1.0.0-arm64.dmg</code> and <code>SHA256SUMS.txt</code> from GitHub Releases.</li>
+      <li>Verify the checksum in Terminal before opening:</li>
+    </ol>
+    <pre>shasum -a 256 -c SHA256SUMS.txt --ignore-missing</pre>
+    <ol start="3">
+      <li>Open the DMG and drag <strong>LyricPane.app</strong> into your <strong>Applications</strong> folder.</li>
+    </ol>
+
+    <h2>2. First-Run Gatekeeper Note</h2>
+    <p>The free v1.0.0 macOS build is ad-hoc signed. After verifying your download against <code>SHA256SUMS.txt</code>, open LyricPane, dismiss the first-run prompt, and go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. If needed, you can use the fallback command:</p>
+    <pre>xattr -dr com.apple.quarantine /Applications/LyricPane.app</pre>
+
+    <h2>3. Offline .LRC Folder &amp; Shortcuts</h2>
+    <ul>
+      <li><strong>Offline lyrics folder:</strong> Launch LyricPane once, then press <code>⇧⌘G</code> in Finder and paste <code>~/Library/Application Support/LyricPane/Lyrics/</code>. Drop <code>Artist - Title.lrc</code> files here for instant offline priority.</li>
+      <li><strong>Fullscreen Stage:</strong> Press <code>⌘L</code> to enter fullscreen and <code>Esc</code> to exit (HUD controls auto-hide after 3.5 seconds).</li>
+      <li><strong>Bluetooth &amp; AirPlay sync:</strong> Automatic output latency detection plus manual millisecond nudge for wireless headphones or external DACs.</li>
+    </ul>
+
+    <h2>4. Uninstall Anytime</h2>
+    <p>Quit LyricPane and move <code>LyricPane.app</code> from Applications to Trash. Back up your own <code>.lrc</code> files before removing any remaining user data.</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download for macOS (v1.0.0) →</a>
+      <a class="btn btn-secondary" href="./bluetooth-lyrics-sync.html">Bluetooth &amp; DAC Sync Guide</a>
+    </div>
+
+    <footer>
+      <div><a href="./">← Back to LyricPane Home</a></div>
+      <div><a href="./offline-lrc-lyrics.html">Offline .LRC Guide</a> · <a href="./rtl-synced-lyrics.html">RTL Guide</a> · <a href="https://github.com/mhnajafi7/LyricPane/issues">Report an Issue</a></div>
+    </footer>
+  </div>
+</body>
+</html>

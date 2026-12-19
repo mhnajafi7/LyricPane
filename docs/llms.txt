@@ -11,8 +11,12 @@ LyricPane (v1.0.0 Free Edition) is free, closed-source desktop software built by
 
 ## Platform & Feature Guides
 
+- [Synced Lyrics on macOS](https://mhnajafi7.github.io/LyricPane/macos-synced-lyrics.html): Apple Silicon (M1–M4, macOS 13+) ~2.6 MB DMG install, SHA-256 verification, Gatekeeper notes, `~/Library/Application Support/LyricPane/Lyrics/` folder, and `⌘L` fullscreen shortcut.
 - [Synced Lyrics on Linux](https://mhnajafi7.github.io/LyricPane/linux-synced-lyrics.html): Ubuntu 22.04+, Debian 12+, Mint, Pop!_OS `.deb` setup, universal `.AppImage` for Arch/Fedora/openSUSE, NVIDIA + Wayland launch flag (`WEBKIT_DISABLE_DMABUF_RENDERER=1`), and `~/.local/share/lyricpane/Lyrics/` offline folder.
-- [Offline .LRC Lyrics Guide](https://mhnajafi7.github.io/LyricPane/offline-lrc-lyrics.html): Exact offline `.lrc` folder paths for macOS, Linux, and Windows, `Artist - Title.lrc` naming, `[offset:±ms]` header support, automatic Bluetooth/DAC latency compensation with `-50 ms / +50 ms` nudge, and native Right-to-Left (RTL) mixed bidirectional rendering.
+- [Synced Lyrics on Windows 10 & 11](https://mhnajafi7.github.io/LyricPane/windows-synced-lyrics.html): Per-user x64 installer under `%LOCALAPPDATA%` with no admin rights, SmartScreen + SHA-256 verification, system tray near-zero idle CPU, and `%LOCALAPPDATA%\LyricPane\Lyrics\` offline folder.
+- [Offline .LRC Lyrics Guide](https://mhnajafi7.github.io/LyricPane/offline-lrc-lyrics.html): Exact offline `.lrc` folder paths for macOS, Linux, and Windows, `Artist - Title.lrc` naming, `[offset:±ms]` header support, and local-first lookup.
+- [Bluetooth & DAC Lyrics Sync Guide](https://mhnajafi7.github.io/LyricPane/bluetooth-lyrics-sync.html): Fixing lyrics out of sync on Bluetooth headphones and external DACs with automatic output latency detection, `-50 ms / +50 ms` manual nudge, and `[offset:±ms]`.
+- [Right-to-Left (RTL) & Bidirectional Lyrics](https://mhnajafi7.github.io/LyricPane/rtl-synced-lyrics.html): Native per-line reading order, connected letter shaping, and mixed bidirectional handling across all five visual modes.
 
 ## Optional
 

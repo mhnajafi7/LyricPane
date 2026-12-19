@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Right-to-Left (RTL) &amp; Bidirectional Synced Lyrics — LyricPane</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+  <meta name="description" content="Native Right-to-Left (RTL) and mixed bidirectional synced lyrics for macOS, Linux, and Windows. Clean reading order and shaping across all five modes." />
+  <meta name="theme-color" content="#f8f7f2" />
+  <link rel="canonical" href="https://mhnajafi7.github.io/LyricPane/rtl-synced-lyrics.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LyricPane" />
+  <meta property="og:title" content="Right-to-Left (RTL) &amp; Bidirectional Synced Lyrics — LyricPane" />
+  <meta property="og:description" content="Fix reversed lines, broken letter shaping, and inverted animations in Right-to-Left (RTL) and mixed bidirectional synced lyrics across all five visual modes." />
+  <meta property="og:url" content="https://mhnajafi7.github.io/LyricPane/rtl-synced-lyrics.html" />
+  <meta property="og:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Right-to-Left (RTL) &amp; Bidirectional Synced Lyrics — LyricPane" />
+  <meta name="twitter:description" content="Native Right-to-Left (RTL) and mixed bidirectional synced lyrics across all five visual modes on macOS, Linux, and Windows." />
+  <meta name="twitter:image" content="https://mhnajafi7.github.io/LyricPane/assets/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f2; --surface: #fffefa; --card: #e8ede3; --border: #dedfd5;
+      --bone: #242722; --bone-muted: #355b43; --text: #242722; --muted: #63685e; --green: #355b43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 52px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 650; font-size: 15.5px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--bone); }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bone-muted); margin-bottom: 12px;
+    }
+    h1 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); color: var(--bone); letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 16px; }
+    .lead { font-size: 16.5px; color: var(--muted); margin-bottom: 30px; }
+    h2 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; font-weight: 800; font-size: 19px; color: var(--bone); margin: 38px 0 12px; letter-spacing: -0.015em; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    strong { color: var(--text); font-weight: 550; }
+    ul, ol { padding-left: 20px; color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    li { margin-bottom: 8px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; margin: 18px 0 24px;
+    }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    code { background: #efefe8; border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: #18181B; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: #355b43; color: #fffefa; }
+    .btn-secondary { background: #fffefa; color: #242722; border: 1px solid #dedfd5; }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--bone); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Native Right-to-Left (RTL) and Mixed Bidirectional Synced Lyrics",
+    "description": "How LyricPane preserves reading order, letter shaping, and animation direction for Right-to-Left (RTL) and mixed bidirectional lyrics across macOS, Linux, and Windows.",
+    "url": "https://mhnajafi7.github.io/LyricPane/rtl-synced-lyrics.html",
+    "image": "https://mhnajafi7.github.io/LyricPane/assets/og.png",
+    "author": { "@type": "Person", "name": "mhnajafi7" }
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="" />
+        <span>LyricPane</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./offline-lrc-lyrics.html">Offline .LRC</a>
+        <a href="./bluetooth-lyrics-sync.html">Bluetooth Sync</a>
+        <a href="https://github.com/mhnajafi7/LyricPane/releases">Releases</a>
+      </nav>
+    </header>
+
+    <div class="kicker">Typography &amp; Scripts · Right-to-Left (RTL)</div>
+    <h1>Native Right-to-Left (RTL) and Mixed Bidirectional Synced Lyrics</h1>
+    <p class="lead">
+      Many desktop lyrics viewers assume Left-to-Right text—reversing word order, breaking connected letter shaping, or misplacing punctuation on mixed lines. <strong>LyricPane</strong> detects text direction per line across all five visual modes.
+    </p>
+
+    <div class="box">
+      <p style="margin-bottom: 10px;"><strong>What LyricPane handles natively:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>Automatic per-line direction:</strong> Right-to-Left (RTL) and Left-to-Right (LTR) lines render in their natural reading order without manual toggles.</li>
+        <li><strong>Mixed bidirectional lines:</strong> Songs that combine Right-to-Left (RTL) scripts with Latin words, numbers, or punctuation keep clean alignment and punctuation order.</li>
+        <li><strong>Connected shaping across all 5 modes:</strong> Normal, Stars, Big Words, Terminal, and Editorial preserve proper script shaping—even in word-by-word and kinetic animations.</li>
+        <li><strong>UTF-8 offline <code>.lrc</code> files:</strong> Save your local <code>.lrc</code> files in UTF-8 and drop them into your platform's Lyrics folder for instant offline display.</li>
+      </ul>
+    </div>
+
+    <h2>1. Works Across Streaming &amp; Local Libraries</h2>
+    <p>Whether you listen on Spotify, Apple Music, YouTube &amp; YouTube Music in your browser, or local FLAC/MP3 tracks in VLC, LyricPane displays synced Right-to-Left (RTL) lyrics without requiring an account login or browser extension.</p>
+
+    <h2>2. Best Practices for Local RTL .LRC Files</h2>
+    <ul>
+      <li>Save local <code>.lrc</code> files with <strong>UTF-8</strong> encoding so every character loads cleanly across macOS, Linux, and Windows.</li>
+      <li>Name files as <code>Artist - Title.lrc</code> and place them in your platform's offline Lyrics folder (see the <a href="./offline-lrc-lyrics.html" style="color: var(--bone-muted);">Offline .LRC Guide</a>).</li>
+    </ul>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/mhnajafi7/LyricPane/releases">Download LyricPane Free (v1.0.0) →</a>
+      <a class="btn btn-secondary" href="./#modes">Preview All 5 Modes</a>
+    </div>
+
+    <footer>
+      <div><a href="./">← Back to LyricPane Home</a></div>
+      <div><a href="./macos-synced-lyrics.html">macOS</a> · <a href="./linux-synced-lyrics.html">Linux</a> · <a href="./windows-synced-lyrics.html">Windows</a> · <a href="https://github.com/mhnajafi7/LyricPane/issues">Report an Issue</a></div>
+    </footer>
+  </div>
+</body>
+</html>
