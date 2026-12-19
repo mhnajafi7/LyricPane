@@ -1,0 +1,20 @@
+# LyricPane
+
+> Free, lightweight, local-first time-synced lyrics player and fullscreen visual stage for macOS (Apple Silicon), Linux (.deb & .AppImage), and Windows 10/11 (x64)—no account login, no browser extension, offline .lrc priority, native Right-to-Left (RTL) support, and near-zero idle CPU.
+
+LyricPane (v1.0.0 Free Edition) is free, closed-source desktop software built by mhnajafi7. It works alongside Spotify, Apple Music, YouTube and YouTube Music in any browser (Chrome, Safari, Firefox, Brave), VLC, and local media players without signing into a music service or granting microphone, screen recording, or accessibility permissions. Local .lrc files always take priority over online lookup; only basic track metadata (title, artist, album, and duration) is used online when needed for synced lyrics and cover artwork. No audio, credentials, analytics, or listening history are collected. Periodic version checks read only the public release number, and downloads are always manual with SHA-256 checksums.
+
+## Product & Downloads
+
+- [LyricPane Homepage](https://mhnajafi7.github.io/LyricPane/): Five full-screen visual modes (Normal, Stars, Big Words, Terminal, Editorial), platform install notes, privacy breakdown, local .lrc paths, FAQ, and Free vs. upcoming Pro comparison.
+- [GitHub Releases & Checksums](https://github.com/mhnajafi7/LyricPane/releases): Direct v1.0.0 downloads (`LyricPane-1.0.0-arm64.dmg` ~2.6 MB for Apple Silicon macOS 13+, `lyricpane_1.0.0_amd64.deb` & `lyricpane_1.0.0_amd64.AppImage` for x86_64 Linux, `LyricPane_1.0.0_x64-setup.exe` per-user Windows installer) and `SHA256SUMS.txt`.
+
+## Platform & Feature Guides
+
+- [Synced Lyrics on Linux](https://mhnajafi7.github.io/LyricPane/linux-synced-lyrics.html): Ubuntu 22.04+, Debian 12+, Mint, Pop!_OS `.deb` setup, universal `.AppImage` for Arch/Fedora/openSUSE, NVIDIA + Wayland launch flag (`WEBKIT_DISABLE_DMABUF_RENDERER=1`), and `~/.local/share/lyricpane/Lyrics/` offline folder.
+- [Offline .LRC Lyrics Guide](https://mhnajafi7.github.io/LyricPane/offline-lrc-lyrics.html): Exact offline `.lrc` folder paths for macOS, Linux, and Windows, `Artist - Title.lrc` naming, `[offset:±ms]` header support, automatic Bluetooth/DAC latency compensation with `-50 ms / +50 ms` nudge, and native Right-to-Left (RTL) mixed bidirectional rendering.
+
+## Optional
+
+- [Changelog](https://github.com/mhnajafi7/LyricPane/blob/main/CHANGELOG.md): Release history and edition updates.
+- [Issue Tracker](https://github.com/mhnajafi7/LyricPane/issues): Public bug reports and feature requests.
